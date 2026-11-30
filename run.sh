@@ -17,7 +17,7 @@ if [[ -x "$LOCAL_TECTONIC" ]]; then
     export LATEX_LIVE_PROGRAM="${LATEX_LIVE_PROGRAM:-$LOCAL_TECTONIC}"
 fi
 
-if [[ -z "${VCPKG_ROOT:-}" && -d "$HOME/vcpkg" ]]; then
+if [[ -z "${VCPKG_ROOT:-}" && ! -d "$LOCAL_POPPLER_PREFIX" && -d "$HOME/vcpkg" ]]; then
     VCPKG_ROOT="$HOME/vcpkg"
 fi
 
@@ -27,6 +27,8 @@ if [[ -n "${VCPKG_ROOT:-}" && -f "$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" 
     if [[ "$(uname -s)" == "MINGW"* || "$(uname -s)" == "MSYS"* ]]; then
         CMAKE_ARGS+=("-DVCPKG_TARGET_TRIPLET=x64-windows")
     fi
+else
+    CMAKE_ARGS+=("-DCMAKE_TOOLCHAIN_FILE=")
 fi
 
 if [[ "$(uname -s)" == "Darwin" ]] && command -v brew >/dev/null 2>&1; then

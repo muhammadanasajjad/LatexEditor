@@ -4,6 +4,9 @@
   "description": "Native live-updating LaTeX editor with an embedded PDF preview",
   "dependencies": [
     "qtbase",
-    "poppler[qt]"
+    {
+      "name": "poppler",
+      "features": [ "qt" ]
+    }
   ]
 }
