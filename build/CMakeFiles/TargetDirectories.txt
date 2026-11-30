@@ -1,0 +1,9 @@
+/home/muhammadanasajjad/Documents/Programming/LATEXEditor/build/CMakeFiles/latex-live-editor.dir
+/home/muhammadanasajjad/Documents/Programming/LATEXEditor/build/CMakeFiles/edit_cache.dir
+/home/muhammadanasajjad/Documents/Programming/LATEXEditor/build/CMakeFiles/rebuild_cache.dir
+/home/muhammadanasajjad/Documents/Programming/LATEXEditor/build/CMakeFiles/list_install_components.dir
+/home/muhammadanasajjad/Documents/Programming/LATEXEditor/build/CMakeFiles/install.dir
+/home/muhammadanasajjad/Documents/Programming/LATEXEditor/build/CMakeFiles/install/local.dir
+/home/muhammadanasajjad/Documents/Programming/LATEXEditor/build/CMakeFiles/install/strip.dir
+/home/muhammadanasajjad/Documents/Programming/LATEXEditor/build/CMakeFiles/latex-live-editor_autogen_timestamp_deps.dir
+/home/muhammadanasajjad/Documents/Programming/LATEXEditor/build/CMakeFiles/latex-live-editor_autogen.dir

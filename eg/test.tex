@@ -1,0 +1,1462 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.06}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A Level Further Maths: Conics \& Hyperbolic Functions}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- maths shortcuts ----------
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\cosech}{cosech}
+
+% ---------- environments ----------
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}[definition]{Example}
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{note}{Exam tip}
+
+\newtcolorbox{keyresult}[1][]{enhanced,breakable,colback=blue!4,colframe=blue!55!black,
+  fonttitle=\bfseries\small,title={#1},boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\newenvironment{exercises}
+  {\subsection*{Exercises}\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=0.35em]}
+  {\end{enumerate}}
+
+\title{\textbf{A Level Further Mathematics}\\[0.5em]
+\Large Conic Sections \& Hyperbolic Functions\\[0.4em]
+\large A complete guide with proofs, worked examples and exercises}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\begin{minipage}{0.88\textwidth}
+\small
+These notes cover the conic sections (parabola, ellipse, hyperbola and rectangular hyperbola) and the hyperbolic functions, as met in the Further Mathematics A Level specifications. Part~I develops each conic in Cartesian and parametric form, with tangents, normals, chords, loci and transformations. Part~II introduces $\sinh$, $\cosh$, $\tanh$ and their reciprocals and inverses, then covers differentiation, integration, series, arc length and surfaces of revolution. Every chapter ends with exercises, and answers are collected at the back. A one-page formula summary is provided in the final chapter.
+\end{minipage}
+\end{center}
+
+\vspace{0.5em}
+\tableofcontents
+\newpage
+
+%=====================================================================
+\part{Conic Sections}
+%=====================================================================
+
+\section{Overview and the Focus--Directrix Definition}
+
+\subsection{What is a conic?}
+
+A \emph{conic section} (or simply \emph{conic}) is a curve obtained by slicing a double cone with a plane. The angle of the plane relative to the cone gives four non-degenerate types: the \emph{circle}, the \emph{ellipse}, the \emph{parabola} and the \emph{hyperbola}. Algebraically, every conic is the graph of a second-degree equation
+\[
+Ax^2+Bxy+Cy^2+Dx+Ey+F=0.
+\]
+At A Level you meet conics in standard position, with their axes along the coordinate axes (or, for the rectangular hyperbola, along the lines $y=\pm x$), and then transformed by translations, stretches and reflections.
+
+\begin{table}[h]
+\centering
+\caption{Standard Cartesian and parametric forms.}
+\label{tab:conic-forms}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Conic & Cartesian equation & Parametric form \\
+\midrule
+Parabola & $y^2=4ax$ & $(at^2,\;2at)$ \\
+Ellipse ($a>b>0$) & $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ & $(a\cos\theta,\;b\sin\theta)$ \\
+Hyperbola & $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ & $(a\sec\theta,\;b\tan\theta)$ or $(a\cosh t,\;b\sinh t)$ \\
+Rectangular hyperbola & $xy=c^2$ & $(ct,\;c/t)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Eccentricity, foci and directrices in standard position.}
+\label{tab:conic-focus}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Conic & Eccentricity $e$ & Foci & Directrices \\
+\midrule
+Parabola & $e=1$ & $(a,0)$ & $x=-a$ \\
+Ellipse & $e=\sqrt{1-\dfrac{b^2}{a^2}}<1$ & $(\pm ae,0)$ & $x=\pm\dfrac ae$ \\
+Hyperbola & $e=\sqrt{1+\dfrac{b^2}{a^2}}>1$ & $(\pm ae,0)$ & $x=\pm\dfrac ae$ \\
+Rectangular hyperbola & $e=\sqrt2$ & $(\pm c\sqrt2,\pm c\sqrt2)$ & $x+y=\pm c\sqrt2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The focus--directrix property}
+
+\begin{definition}
+Fix a point $S$ (the \emph{focus}), a line $\ell$ not through $S$ (the \emph{directrix}), and a constant $e>0$ (the \emph{eccentricity}). The \emph{conic} is the locus of points $P$ satisfying
+\[
+PS=e\cdot PM,
+\]
+where $M$ is the foot of the perpendicular from $P$ to $\ell$. It is an ellipse if $e<1$, a parabola if $e=1$, and a hyperbola if $e>1$.
+\end{definition}
+
+\begin{theorem}\label{thm:focusdirectrix}
+Let $S=(ae,0)$ and $\ell: x=a/e$.
+\begin{enumerate}[label=(\alph*)]
+  \item If $0<e<1$, the locus is $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ with $b^2=a^2(1-e^2)$.
+  \item If $e>1$, the locus is $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ with $b^2=a^2(e^2-1)$.
+  \item If $e=1$, taking $S=(a,0)$ and $\ell:x=-a$, the locus is $y^2=4ax$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a) and (b), let $P=(x,y)$. Then $PS^2=e^2PM^2$ gives
+\[
+(x-ae)^2+y^2=e^2\left(x-\frac ae\right)^2=(ex-a)^2 .
+\]
+Expanding, $x^2-2aex+a^2e^2+y^2=e^2x^2-2aex+a^2$, so
+\[
+(1-e^2)x^2+y^2=a^2(1-e^2).
+\]
+If $e<1$ divide by $a^2(1-e^2)>0$ to get $\dfrac{x^2}{a^2}+\dfrac{y^2}{a^2(1-e^2)}=1$. If $e>1$ divide by $a^2(1-e^2)<0$ to get $\dfrac{x^2}{a^2}-\dfrac{y^2}{a^2(e^2-1)}=1$.
+
+For (c), $PS=PM$ gives $(x-a)^2+y^2=(x+a)^2$, hence $y^2=4ax$.
+\end{proof}
+
+\begin{keyresult}[Focal distances (for reference)]
+For $P=(x,y)$ on the \textbf{ellipse}, $PS=a-ex$ and $PS'=a+ex$, so $PS+PS'=2a$.\\
+For $P=(x,y)$ on the \textbf{right branch of the hyperbola}, $PS=ex-a$ and $PS'=ex+a$, so $|PS'-PS|=2a$.
+\end{keyresult}
+
+\subsection{Vocabulary}
+
+\begin{itemize}
+  \item The \emph{vertices} are where the conic meets its axis of symmetry; the \emph{centre} (ellipse, hyperbola) is the midpoint of the vertices.
+  \item The \emph{latus rectum} is the chord through a focus parallel to the directrix. Its length is $4a$ for the parabola $y^2=4ax$, and $2b^2/a$ for the ellipse and hyperbola.
+  \item A \emph{focal chord} is any chord through a focus.
+  \item The \emph{major/minor axes} of an ellipse have lengths $2a$ and $2b$ respectively (when $a>b$).
+\end{itemize}
+
+\begin{example}
+Find the equation of the conic with focus $(2,0)$, directrix $x=8$ and eccentricity $\tfrac12$.
+\end{example}
+\textbf{Solution.} $\sqrt{(x-2)^2+y^2}=\tfrac12|x-8|$. Squaring and multiplying by 4,
+\[
+4(x-2)^2+4y^2=(x-8)^2\;\Longrightarrow\;4x^2-16x+16+4y^2=x^2-16x+64\;\Longrightarrow\;3x^2+4y^2=48,
+\]
+that is $\dfrac{x^2}{16}+\dfrac{y^2}{12}=1$, an ellipse with $a=4$, $b^2=12$.
+\qed
+
+\begin{exercises}
+\item Find the Cartesian equation of the conic with focus $(4,0)$, directrix $x=1$ and $e=2$.
+\item Find the equation of the conic with focus $(0,2)$, directrix $y=8$ and $e=\tfrac12$.
+\item Identify each conic and state its eccentricity: (a) $4x^2+25y^2=100$; (b) $y^2=20x$; (c) $16x^2-9y^2=144$.
+\end{exercises}
+
+%=====================================================================
+\section{The Parabola}
+%=====================================================================
+
+\subsection{Standard form}
+
+The parabola $y^2=4ax$ ($a>0$) has \emph{vertex} $(0,0)$, \emph{focus} $S(a,0)$ and \emph{directrix} $x=-a$. Every point has the form $(at^2,2at)$ for a unique $t\in\R$, since then $y^2=4a^2t^2=4a(at^2)$. The parameter $t$ is the main tool for proving results about chords and tangents.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  \draw[->] (-2,0)--(4.6,0) node[right]{$x$};
+  \draw[->] (0,-3.4)--(0,3.4) node[above]{$y$};
+  \draw[thick,blue!70!black,domain=-1.6:1.6,samples=60,smooth,variable=\t] plot ({\t*\t},{2*\t});
+  \draw[dashed,red!70!black] (-1,-3.3)--(-1,3.3) node[above]{$x=-a$};
+  \draw[dotted] (1,-2)--(1,2);
+  \fill (1,0) circle (1.8pt) node[below right]{$S(a,0)$};
+  \fill (0,0) circle (1.4pt) node[below left]{$O$};
+  \fill (2.25,3) circle (1.8pt) node[right]{$P(at^2,2at)$};
+  \draw (2.25,3)--(-1,3);
+  \fill (-1,3) circle (1.4pt) node[left]{$M$};
+  \draw[gray] (2.25,3)--(1,0);
+  \node[font=\small,anchor=west] at (1.1,-0.8) {latus rectum};
+\end{tikzpicture}
+\caption{The parabola $y^2=4ax$: $PS=PM$ for every point $P$.}
+\end{figure}
+
+\subsection{Tangent and normal}
+
+Differentiating $y^2=4ax$ implicitly gives $2y\,\dfrac{\dd y}{\dd x}=4a$, so $\dfrac{\dd y}{\dd x}=\dfrac{2a}{y}$. At $P(at^2,2at)$ the gradient is $\dfrac{2a}{2at}=\dfrac1t$ (for $t\neq0$).
+
+\begin{keyresult}[Tangent and normal to $y^2=4ax$ at $(at^2,2at)$]
+\begin{align*}
+\text{Tangent: }& ty=x+at^2,\\
+\text{Normal: }& y+tx=2at+at^3.
+\end{align*}
+In Cartesian form, the tangent at $(x_1,y_1)$ is $yy_1=2a(x+x_1)$.
+\end{keyresult}
+
+\begin{proof}
+The tangent has gradient $1/t$ and passes through $(at^2,2at)$: $y-2at=\tfrac1t(x-at^2)$. Multiplying by $t$, $ty-2at^2=x-at^2$, so $ty=x+at^2$. The normal has gradient $-t$: $y-2at=-t(x-at^2)$, which rearranges to $y+tx=2at+at^3$. Replacing $(at^2,2at)$ by $(x_1,y_1)$ in the tangent: $t=y_1/(2a)$ so $ty=x+at^2$ becomes $\tfrac{y_1}{2a}y=x+\tfrac{y_1^2}{4a}=x+x_1$, i.e.\ $yy_1=2a(x+x_1)$.
+\end{proof}
+
+\begin{example}
+Find the tangent and normal to $y^2=8x$ at the point with $t=3$.
+\end{example}
+\textbf{Solution.} Here $4a=8$, so $a=2$ and $P=(2\cdot9,\,2\cdot2\cdot3)=(18,12)$. The tangent is $3y=x+18$ and the normal is $y+3x=12+54=66$. Check: $12+3\cdot18=66$. \qed
+
+\subsection{Chords and focal chords}
+
+\begin{keyresult}[Chord of the parabola]
+The chord joining $P(at_1^2,2at_1)$ and $Q(at_2^2,2at_2)$ has equation
+\[
+2x-(t_1+t_2)y+2at_1t_2=0,
+\]
+with gradient $\dfrac{2}{t_1+t_2}$.
+\end{keyresult}
+
+\begin{proof}
+The gradient is $\dfrac{2at_2-2at_1}{at_2^2-at_1^2}=\dfrac{2}{t_1+t_2}$. Substituting $(at_1^2,2at_1)$ into the stated equation: $2at_1^2-2at_1(t_1+t_2)+2at_1t_2=0$, so $P$ lies on it; likewise $Q$ by symmetry.
+\end{proof}
+
+The chord passes through the focus $(a,0)$ exactly when $2a+2at_1t_2=0$, i.e.\ $t_1t_2=-1$.
+
+\begin{theorem}[Properties of focal chords]\label{thm:focalchord}
+Let $PQ$ be a focal chord of $y^2=4ax$ with $P,Q$ at parameters $t_1,t_2$.
+\begin{enumerate}[label=(\alph*)]
+  \item $t_1t_2=-1$.
+  \item The tangents at $P$ and $Q$ meet at $(at_1t_2,\,a(t_1+t_2))=(-a,\,a(t_1+t_2))$, which lies on the directrix.
+  \item The tangents at $P$ and $Q$ are perpendicular.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) was shown above. For (b), the tangents are $t_1y=x+at_1^2$ and $t_2y=x+at_2^2$. Subtracting gives $(t_1-t_2)y=a(t_1^2-t_2^2)$, hence $y=a(t_1+t_2)$, and then $x=t_1y-at_1^2=at_1t_2$. With $t_1t_2=-1$, $x=-a$. For (c), the gradients are $1/t_1$ and $1/t_2$ with product $1/(t_1t_2)=-1$.
+\end{proof}
+
+\subsection{Tangents from an external point}
+
+A point $(x_0,y_0)$ lies on the tangent at parameter $t$ if $ty_0=x_0+at^2$, i.e.\ $at^2-y_0t+x_0=0$. This quadratic in $t$ has two real roots (two tangents) exactly when $y_0^2>4ax_0$, which is the condition for the point to be \emph{outside} the parabola. The product of the roots is $t_1t_2=x_0/a$, so the tangents are perpendicular exactly when $x_0=-a$: \emph{perpendicular tangents meet on the directrix}.
+
+\begin{example}
+Find the points of contact of the tangents from $(2,4)$ to $y^2=4x$.
+\end{example}
+\textbf{Solution.} With $a=1$: $t^2-4t+2=0$, so $t=2\pm\sqrt2$. The points of contact are $(t^2,2t)=(6\pm4\sqrt2,\;4\pm2\sqrt2)$. \qed
+
+\subsection{The normal meets the curve again}
+
+The normal at $t$ has gradient $-t$. If it meets the parabola again at parameter $t_2$, the chord gradient $\dfrac{2}{t+t_2}$ equals $-t$, so
+\[
+t_2=-t-\frac2t.
+\]
+
+\begin{example}
+Find the coordinates of the point where the normal at $t=1$ on $y^2=4ax$ meets the curve again.
+\end{example}
+\textbf{Solution.} $t_2=-1-2=-3$, so the point is $(9a,-6a)$. \qed
+
+\subsection{Locus of midpoints of focal chords}
+
+\begin{example}
+Find the locus of the midpoint of focal chords of $y^2=4ax$.
+\end{example}
+\textbf{Solution.} The midpoint of $P(at_1^2,2at_1)$ and $Q(at_2^2,2at_2)$ with $t_1t_2=-1$ is $\left(\tfrac a2(t_1^2+t_2^2),\;a(t_1+t_2)\right)$. Put $s=t_1+t_2$. Since $t_1^2+t_2^2=s^2-2t_1t_2=s^2+2$, we have $x=\tfrac a2(s^2+2)$, $y=as$. Eliminating $s$: $y^2=a^2s^2=a^2\left(\tfrac{2x}{a}-2\right)=2ax-2a^2$. The locus is the parabola $y^2=2a(x-a)$. \qed
+
+\subsection{Translated parabolas}
+
+The parabola $(y-k)^2=4a(x-h)$ is the standard parabola translated by $\begin{pmatrix}h\\k\end{pmatrix}$. Its vertex is $(h,k)$, focus $(h+a,k)$ and directrix $x=h-a$. Reflecting in $y=x$ gives $x^2=4ay$, with focus $(0,a)$ and directrix $y=-a$.
+
+\begin{exercises}
+\item Find the focus and directrix of $y^2=12x$.
+\item Find the tangent and normal to $y^2=8x$ at the point with parameter $t=2$.
+\item Prove that the tangents at the ends of a focal chord of $y^2=4ax$ are perpendicular and meet on the directrix.
+\item The normal at $t=1$ on $y^2=4ax$ meets the curve again at $Q$. Find the coordinates of $Q$.
+\item Find the locus of the midpoint of focal chords of $y^2=4ax$.
+\item Find the value of $k$ for which $y=x+k$ is a tangent to $y^2=8x$.
+\item The line $y=x-3$ meets $y^2=4x$ at $A$ and $B$. Find the length $AB$.
+\item The tangents from $(2,4)$ to $y^2=4x$ touch it at parameters $t_1,t_2$. Show that $t_1,t_2$ satisfy $t^2-4t+2=0$ and find the gradients of the two tangents.
+\end{exercises}
+
+%=====================================================================
+\section{The Ellipse}
+%=====================================================================
+
+\subsection{Standard form}
+
+The ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ with $a>b>0$ is symmetric in both axes, has centre $O$, vertices $(\pm a,0)$ and $(0,\pm b)$, foci $S(ae,0)$ and $S'(-ae,0)$, and directrices $x=\pm a/e$, where
+\[
+b^2=a^2(1-e^2)\qquad\Longleftrightarrow\qquad e=\sqrt{1-\frac{b^2}{a^2}}.
+\]
+The distance from the centre to a focus is $ae=\sqrt{a^2-b^2}$. The latus rectum has length $2b^2/a$ and the area enclosed is $\pi ab$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  \def\a{3}\def\b{2}
+  \pgfmathsetmacro{\ae}{sqrt(\a*\a-\b*\b)}
+  \pgfmathsetmacro{\dd}{\a*\a/\ae}
+  \draw[->] (-4.8,0)--(4.8,0) node[right]{$x$};
+  \draw[->] (0,-2.6)--(0,2.6) node[above]{$y$};
+  \draw[thick,blue!70!black] (0,0) ellipse (\a cm and \b cm);
+  \draw[dotted,gray] (0,0) circle (\a cm);
+  \draw[dashed,red!70!black] (\dd,-2.4)--(\dd,2.4) node[above]{$x=\tfrac ae$};
+  \draw[dashed,red!70!black] (-\dd,-2.4)--(-\dd,2.4) node[above]{$x=-\tfrac ae$};
+  \fill (\ae,0) circle (1.8pt) node[below right]{$S$};
+  \fill (-\ae,0) circle (1.8pt) node[below left]{$S'$};
+  \pgfmathsetmacro{\px}{\a*cos(50)}\pgfmathsetmacro{\py}{\b*sin(50)}
+  \fill (\px,\py) circle (1.8pt) node[above right]{$P(a\cos\theta,b\sin\theta)$};
+  \draw[gray] (\px,\py)--(\ae,0);
+  \draw[gray] (\px,\py)--(-\ae,0);
+  \node[font=\small,gray] at (-2.25,-2.35) {auxiliary circle};
+  \node[font=\small] at (3.35,0.3) {$a$};
+\end{tikzpicture}
+\caption{The ellipse with foci $S,S'$, directrices and the auxiliary circle of radius $a$.}
+\end{figure}
+
+\begin{keyresult}[Focal distances]
+For $P=(x,y)$ on the ellipse, $PS=a-ex$ and $PS'=a+ex$. Hence $PS+PS'=2a$, a constant.
+\end{keyresult}
+
+\begin{proof}
+By the focus--directrix property, $PS=e\cdot PM$ where $PM=\dfrac ae-x$ (the point is to the left of the directrix $x=a/e$). So $PS=a-ex$. By symmetry, $PS'=e\left(x+\dfrac ae\right)=a+ex$.
+\end{proof}
+
+This gives the familiar ``string and pins'' construction: a closed loop of string of length $2a+2ae$ held taut around two pins at the foci traces an ellipse.
+
+\subsection{Parametric form}
+
+Every point of the ellipse is $(a\cos\theta,\,b\sin\theta)$ for $\theta\in[0,2\pi)$, since $\cos^2\theta+\sin^2\theta=1$. The angle $\theta$ is the \emph{eccentric angle}. Geometrically, the ellipse is the image of the auxiliary circle $x^2+y^2=a^2$ under the stretch that scales $y$ by the factor $b/a$.
+
+\subsection{Tangent and normal}
+
+\begin{keyresult}[Tangent and normal at $(a\cos\theta,b\sin\theta)$]
+\begin{align*}
+\text{Tangent: }& \frac{x\cos\theta}{a}+\frac{y\sin\theta}{b}=1,\\[0.3em]
+\text{Normal: }& ax\sin\theta-by\cos\theta=(a^2-b^2)\sin\theta\cos\theta.
+\end{align*}
+In Cartesian form the tangent at $(x_1,y_1)$ is $\dfrac{xx_1}{a^2}+\dfrac{yy_1}{b^2}=1$.
+\end{keyresult}
+
+\begin{proof}
+From $x=a\cos\theta$, $y=b\sin\theta$: $\dfrac{\dd y}{\dd x}=\dfrac{b\cos\theta}{-a\sin\theta}=-\dfrac{b\cos\theta}{a\sin\theta}$. The tangent is $y-b\sin\theta=-\dfrac{b\cos\theta}{a\sin\theta}(x-a\cos\theta)$. Dividing by $b$ and multiplying by $\sin\theta$,
+\[
+\frac{y\sin\theta}{b}-\sin^2\theta=-\frac{x\cos\theta}{a}+\cos^2\theta,
+\]
+so $\dfrac{x\cos\theta}{a}+\dfrac{y\sin\theta}{b}=\sin^2\theta+\cos^2\theta=1$.
+The normal has gradient $\dfrac{a\sin\theta}{b\cos\theta}$: $y-b\sin\theta=\dfrac{a\sin\theta}{b\cos\theta}(x-a\cos\theta)$. Multiplying by $b\cos\theta$,
+\[
+by\cos\theta-b^2\sin\theta\cos\theta=ax\sin\theta-a^2\sin\theta\cos\theta,
+\]
+which rearranges to the stated normal.
+\end{proof}
+
+\begin{example}
+Find the tangent and normal to $\dfrac{x^2}{16}+\dfrac{y^2}{4}=1$ at the point with $\theta=\dfrac\pi3$.
+\end{example}
+\textbf{Solution.} $a=4$, $b=2$, the point is $(2,\sqrt3)$. Tangent: $\dfrac{x}{8}+\dfrac{\sqrt3\,y}{4}=1$, i.e.\ $x+2\sqrt3\,y=8$. Normal: $4x\cdot\tfrac{\sqrt3}2-2y\cdot\tfrac12=12\cdot\tfrac{\sqrt3}2\cdot\tfrac12$, i.e.\ $2\sqrt3x-y=3\sqrt3$. Check the point $(2,\sqrt3)$: $4\sqrt3-\sqrt3=3\sqrt3$. \qed
+
+\subsection{Area and a standard integral}
+
+The area enclosed is $4\int_0^a b\sqrt{1-\dfrac{x^2}{a^2}}\,\dd x$. With $x=a\sin u$ this becomes $4ab\int_0^{\pi/2}\cos^2u\,\dd u=\pi ab$.
+
+\begin{example}
+The tangent to the ellipse at $P(a\cos\theta,b\sin\theta)$ meets the axes at $A$ and $B$. Show that the area of triangle $OAB$ is at least $ab$.
+\end{example}
+\textbf{Solution.} Setting $y=0$ in the tangent gives $A=(a/\cos\theta,0)$ and setting $x=0$ gives $B=(0,b/\sin\theta)$. The area is $\dfrac12\cdot\dfrac{ab}{\sin\theta\cos\theta}=\dfrac{ab}{\sin2\theta}\ge ab$, with equality when $\theta=\pi/4$. \qed
+
+\subsection{Translated and rotated forms}
+
+The ellipse $\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1$ has centre $(h,k)$. If $b>a$ the major axis is vertical; the foci are then $(h,k\pm be)$ with $e=\sqrt{1-a^2/b^2}$ and the directrices are $y=k\pm b/e$.
+
+\begin{exercises}
+\item For $\dfrac{x^2}{25}+\dfrac{y^2}{9}=1$ find the eccentricity, foci and directrices.
+\item Find the tangent and normal to $\dfrac{x^2}{16}+\dfrac{y^2}{4}=1$ at $\theta=\dfrac\pi3$ (check against the worked example).
+\item Prove that $PS+PS'=2a$ for any point $P$ on the ellipse.
+\item Use integration to show that the area of the ellipse is $\pi ab$.
+\item Find the equations of the tangents with gradient $1$ to $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$.
+\item Find the points of intersection of $y=x+1$ and $\dfrac{x^2}{4}+y^2=1$.
+\item Show that the area of triangle $OAB$ in the worked example is minimised when $\theta=\pi/4$ and find the minimum value.
+\end{exercises}
+
+%=====================================================================
+\section{The Hyperbola}
+%=====================================================================
+
+\subsection{Standard form}
+
+The hyperbola $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ has two branches, vertices $(\pm a,0)$, centre $O$, foci $S(ae,0)$, $S'(-ae,0)$ and directrices $x=\pm a/e$, where
+\[
+b^2=a^2(e^2-1)\qquad\Longleftrightarrow\qquad e=\sqrt{1+\frac{b^2}{a^2}}>1.
+\]
+The branches approach the \emph{asymptotes} $y=\pm\dfrac bax$. To see this, write $y=\pm\dfrac bax\sqrt{1-\dfrac{a^2}{x^2}}$ and let $|x|\to\infty$. The length of the latus rectum is $2b^2/a$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  \def\a{2}\def\b{1.5}
+  \pgfmathsetmacro{\ae}{sqrt(\a*\a+\b*\b)}
+  \pgfmathsetmacro{\dd}{\a*\a/\ae}
+  \draw[->] (-5,0)--(5,0) node[right]{$x$};
+  \draw[->] (0,-3)--(0,3) node[above]{$y$};
+  \draw[thick,blue!70!black,domain=-1.4:1.4,samples=60,smooth,variable=\t] plot ({\a*cosh(\t)},{\b*sinh(\t)});
+  \draw[thick,blue!70!black,domain=-1.4:1.4,samples=60,smooth,variable=\t] plot ({-\a*cosh(\t)},{\b*sinh(\t)});
+  \draw[dashed,gray] (-4.1,-3.075)--(4.1,3.075);
+  \draw[dashed,gray] (-4.1,3.075)--(4.1,-3.075);
+  \node[gray,font=\small] at (3.9,2.55) {$y=\tfrac bax$};
+  \node[gray,font=\small] at (3.9,-2.55) {$y=-\tfrac bax$};
+  \draw[dashed,red!70!black] (\dd,-2.8)--(\dd,2.8);
+  \draw[dashed,red!70!black] (-\dd,-2.8)--(-\dd,2.8);
+  \fill (\ae,0) circle (1.8pt) node[below right]{$S$};
+  \fill (-\ae,0) circle (1.8pt) node[below left]{$S'$};
+  \fill (\a,0) circle (1.5pt) node[below left]{$A$};
+  \fill (-\a,0) circle (1.5pt) node[below right]{$A'$};
+\end{tikzpicture}
+\caption{The hyperbola $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ with asymptotes, foci and directrices.}
+\end{figure}
+
+\begin{keyresult}[Focal distances]
+For $P=(x,y)$ on the right-hand branch, $PS=ex-a$ and $PS'=ex+a$, so $PS'-PS=2a$. For a general point, $|PS-PS'|=2a$.
+\end{keyresult}
+
+\begin{proof}
+For $P$ on the right branch, $PM=x-\dfrac ae$ and $PS=e\cdot PM=ex-a$. For $S'$ and the directrix $x=-a/e$, $PM'=x+\dfrac ae$ so $PS'=ex+a$.
+\end{proof}
+
+\subsection{Parametric forms}
+
+There are two common parametrisations, each satisfying the Cartesian equation:
+\[
+(a\sec\theta,\;b\tan\theta)\quad\text{using }\sec^2\theta-\tan^2\theta=1,\qquad
+(a\cosh t,\;b\sinh t)\quad\text{using }\cosh^2t-\sinh^2t=1.
+\]
+The hyperbolic form covers the right branch as $t$ ranges over $\R$; the left branch is $(-a\cosh t,\,b\sinh t)$. The hyperbolic form is developed in Part~II.
+
+\subsection{Tangent and normal}
+
+\begin{keyresult}[Tangent and normal at $(a\sec\theta,b\tan\theta)$]
+\begin{align*}
+\text{Tangent: }& \frac{x\sec\theta}{a}-\frac{y\tan\theta}{b}=1,\\[0.3em]
+\text{Normal: }& ax\sin\theta+by=(a^2+b^2)\tan\theta.
+\end{align*}
+In Cartesian form, the tangent at $(x_1,y_1)$ is $\dfrac{xx_1}{a^2}-\dfrac{yy_1}{b^2}=1$.
+\end{keyresult}
+
+
+\begin{proof}
+$\dfrac{\dd y}{\dd x}=\dfrac{b\sec^2\theta}{a\sec\theta\tan\theta}=\dfrac{b}{a\sin\theta}$. The tangent is $y-b\tan\theta=\dfrac{b}{a\sin\theta}(x-a\sec\theta)$. Dividing by $b$ and rearranging,
+\[
+\frac{x}{a\sin\theta}-\frac yb=\frac{\sec\theta}{\sin\theta}-\tan\theta=\frac{1-\sin^2\theta}{\sin\theta\cos\theta}=\frac{\cos\theta}{\sin\theta}.
+\]
+Multiplying by $\tan\theta=\sin\theta/\cos\theta$ gives $\dfrac{x\sec\theta}{a}-\dfrac{y\tan\theta}{b}=1$.
+
+The normal has gradient $-\dfrac{a\sin\theta}{b}$: $y-b\tan\theta=-\dfrac{a\sin\theta}{b}(x-a\sec\theta)$. Multiplying by $b$ gives $by-b^2\tan\theta=-ax\sin\theta+a^2\tan\theta$, since $\sin\theta\sec\theta=\tan\theta$. Hence $ax\sin\theta+by=(a^2+b^2)\tan\theta$.
+\end{proof}
+
+With the hyperbolic parameter, the tangent at $(a\cosh t,b\sinh t)$ is $\dfrac{x\cosh t}{a}-\dfrac{y\sinh t}{b}=1$ and the normal is $\dfrac{ax}{\cosh t}+\dfrac{by}{\sinh t}=a^2+b^2$.
+
+\begin{example}
+Find the tangent and normal to $\dfrac{x^2}{4}-\dfrac{y^2}{9}=1$ at the point with $\theta=\dfrac\pi3$.
+\end{example}
+\textbf{Solution.} $a=2$, $b=3$, so the point is $(2\sec\tfrac\pi3,\,3\tan\tfrac\pi3)=(4,3\sqrt3)$. Tangent: $x-\dfrac{y}{\sqrt3}=1$, i.e.\ $\sqrt3x-y=\sqrt3$. Normal: $2x\cdot\tfrac{\sqrt3}{2}+3y=13\sqrt3$, i.e.\ $\sqrt3x+3y=13\sqrt3$. Check: $4\sqrt3+9\sqrt3=13\sqrt3$. \qed
+
+\subsection{The conjugate hyperbola}
+
+The hyperbola $\dfrac{y^2}{b^2}-\dfrac{x^2}{a^2}=1$ (equivalently $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=-1$) has the \emph{same} asymptotes and is called the conjugate hyperbola. Its foci are on the $y$-axis at $(0,\pm be')$ with $e'=\sqrt{1+a^2/b^2}$.
+
+\begin{example}
+Show that the product of the distances from a point on $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ to its two asymptotes is constant.
+\end{example}
+\textbf{Solution.} The asymptotes are $bx-ay=0$ and $bx+ay=0$. The distances from $(x,y)$ are $\dfrac{|bx-ay|}{\sqrt{a^2+b^2}}$ and $\dfrac{|bx+ay|}{\sqrt{a^2+b^2}}$, with product $\dfrac{|b^2x^2-a^2y^2|}{a^2+b^2}=\dfrac{a^2b^2}{a^2+b^2}$, using $b^2x^2-a^2y^2=a^2b^2$. \qed
+
+\begin{exercises}
+\item For $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$ find $e$, the foci, the directrices and the asymptotes.
+\item Find the tangent and normal to $\dfrac{x^2}{4}-\dfrac{y^2}{9}=1$ at $\theta=\dfrac\pi3$.
+\item Prove that $|PS-PS'|=2a$ for any point $P$ on the hyperbola.
+\item Find the equations of the tangents with gradient $1$ to $\dfrac{x^2}{9}-\dfrac{y^2}{4}=1$.
+\item Prove that the product of the distances from a point on the hyperbola to its asymptotes is $\dfrac{a^2b^2}{a^2+b^2}$.
+\item A hyperbola has foci $(\pm10,0)$ and asymptotes $y=\pm\tfrac34x$. Find its equation and eccentricity.
+\end{exercises}
+
+%=====================================================================
+\section{The Rectangular Hyperbola}
+%=====================================================================
+
+\subsection{Standard form}
+
+A hyperbola is \emph{rectangular} if its asymptotes are perpendicular, i.e.\ $a=b$ in $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$. Rotating by $45^\circ$ so that the asymptotes become the coordinate axes gives the standard form
+\[
+xy=c^2,\qquad c>0,
+\]
+with parametrisation $(ct,\,c/t)$, $t\neq0$. Branches lie in the first and third quadrants; $t>0$ gives the first-quadrant branch and $t<0$ the third.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+  \draw[->] (-3.8,0)--(3.8,0) node[right]{$x$};
+  \draw[->] (0,-3.8)--(0,3.8) node[above]{$y$};
+  \draw[thick,blue!70!black,domain=0.4:3.6,samples=80,smooth,variable=\t] plot ({\t},{1.5/\t});
+  \draw[thick,blue!70!black,domain=0.4:3.6,samples=80,smooth,variable=\t] plot ({-\t},{-1.5/\t});
+  \draw[dashed,gray] (-3.6,-3.6)--(3.6,3.6);
+  \draw[dashed,gray] (-3.6,3.6)--(3.6,-3.6);
+  \fill (1.5,1.5) circle (1.5pt) node[above right]{$(c,c)$};
+  \fill (-1.5,-1.5) circle (1.5pt);
+  \node[font=\small] at (2.6,0.9) {$xy=c^2$};
+\end{tikzpicture}
+\caption{The rectangular hyperbola $xy=c^2$ with $c=1.5$.}
+\end{figure}
+
+\subsection{Tangent, normal and chord}
+
+Differentiating $y=c^2/x$ gives $\dfrac{\dd y}{\dd x}=-\dfrac{c^2}{x^2}$, which equals $-\dfrac{1}{t^2}$ at $(ct,c/t)$.
+
+\begin{keyresult}[Rectangular hyperbola $xy=c^2$]
+\begin{align*}
+\text{Tangent at }t:\quad& x+t^2y=2ct,\\
+\text{Normal at }t:\quad& t^3x-ty=c(t^4-1),\\
+\text{Chord joining }t_1,t_2:\quad& x+t_1t_2\,y=c(t_1+t_2).
+\end{align*}
+The tangent at $(x_1,y_1)$ is $xy_1+x_1y=2c^2$.
+\end{keyresult}
+
+\begin{proof}
+Tangent: $y-\dfrac ct=-\dfrac1{t^2}(x-ct)$; multiply by $t^2$: $t^2y-ct=-x+ct$, so $x+t^2y=2ct$. Normal: gradient $t^2$, $y-\dfrac ct=t^2(x-ct)$; multiply by $t$: $ty-c=t^3x-ct^4$, so $t^3x-ty=c(t^4-1)$. Chord: the gradient is $\dfrac{c/t_2-c/t_1}{ct_2-ct_1}=-\dfrac{1}{t_1t_2}$; the equation $x+t_1t_2y=c(t_1+t_2)$ has that gradient, and $(ct_1,c/t_1)$ satisfies it since $ct_1+ct_2=c(t_1+t_2)$. The tangent is the case $t_1=t_2$.
+\end{proof}
+
+\begin{example}
+Find the tangent and normal to $xy=16$ at the point with $t=2$.
+\end{example}
+\textbf{Solution.} $c=4$, so $P=(8,2)$. Tangent: $x+4y=16$. Normal: $8x-2y=4(16-1)=60$, i.e.\ $4x-y=30$. Check: $32-2=30$. \qed
+
+\begin{example}
+Show that the tangent at $P$ to $xy=c^2$ meets the axes at $A$ and $B$ such that $P$ is the midpoint of $AB$, and that triangle $OAB$ has constant area $2c^2$.
+\end{example}
+\textbf{Solution.} Putting $y=0$ gives $A=(2ct,0)$ and $x=0$ gives $B=(0,2c/t)$. The midpoint is $(ct,c/t)=P$. The area is $\tfrac12\cdot|2ct|\cdot|2c/t|=2c^2$, independent of $t$. \qed
+
+\subsection{The normal meets the curve again}
+
+If the normal at $t$ meets $xy=c^2$ again at $t'$, the chord gradient $-\dfrac1{tt'}$ equals the normal gradient $t^2$, so
+\[
+t'=-\frac1{t^3}.
+\]
+
+\subsection{Foci, directrices and eccentricity}
+
+Writing $X=\dfrac{x+y}{\sqrt2}$ and $Y=\dfrac{y-x}{\sqrt2}$ (a rotation of the axes through $45^\circ$), $X^2-Y^2=2xy=2c^2$, which is $\dfrac{X^2}{a^2}-\dfrac{Y^2}{a^2}=1$ with $a^2=2c^2$. Therefore $a=c\sqrt2$, $e=\sqrt2$, the foci are at $X=\pm ae=\pm2c$, i.e.\ $(c\sqrt2,c\sqrt2)$ and $(-c\sqrt2,-c\sqrt2)$, and the directrices at $X=\pm a/e=\pm c$, i.e.\ $x+y=\pm c\sqrt2$.
+
+\begin{exercises}
+\item Find the tangent and normal to $xy=16$ at $t=2$.
+\item Show that the tangent at $P(ct,c/t)$ to $xy=c^2$ cuts off a triangle of area $2c^2$ with the axes.
+\item Find the foci and directrices of $xy=8$.
+\item Show that the normal at $t$ meets the curve again at the point with parameter $-1/t^3$.
+\item Show that the tangent at $P$ meets the axes at points whose midpoint is $P$.
+\end{exercises}
+
+%=====================================================================
+\section{Lines and Conics}
+%=====================================================================
+
+\subsection{Intersections via the discriminant}
+
+To find where a line meets a conic, substitute the line into the conic's equation and solve the resulting quadratic. The discriminant decides the geometry: two distinct roots give a secant (chord), a repeated root gives a tangent, and no real root means the line misses the conic. (For the parabola and hyperbola, a line parallel to the axis or an asymptote meets the curve only once, which is not a tangent; the quadratic degenerates to a linear equation.)
+
+\begin{example}
+Find the points where $y=x-3$ meets $y^2=4x$ and the length of the chord.
+\end{example}
+\textbf{Solution.} $(x-3)^2=4x$ gives $x^2-10x+9=0$, so $x=1$ or $9$, giving $(1,-2)$ and $(9,6)$. The chord length is $\sqrt{8^2+8^2}=8\sqrt2$. \qed
+
+\subsection{Conditions for tangency}
+
+\begin{keyresult}[Tangency conditions for $y=mx+c$]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}ll@{}}
+Parabola $y^2=4ax$: & $c=\dfrac am\quad(m\ne0)$ \\
+Ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$: & $c^2=a^2m^2+b^2$ \\
+Hyperbola $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$: & $c^2=a^2m^2-b^2$ \\
+Rectangular hyperbola $xy=k^2$: & $c^2=-4k^2m\quad(m<0)$
+\end{tabular}
+\end{keyresult}
+
+\begin{proof}
+For the ellipse, substituting gives $b^2x^2+a^2(mx+c)^2=a^2b^2$, i.e.\ $(b^2+a^2m^2)x^2+2a^2mcx+a^2(c^2-b^2)=0$. The discriminant is zero when $4a^4m^2c^2=4a^2(b^2+a^2m^2)(c^2-b^2)$, which simplifies to $c^2=a^2m^2+b^2$. The hyperbola is identical with $b^2\to-b^2$. For the parabola, $(mx+c)^2=4ax$ gives $m^2x^2+(2mc-4a)x+c^2=0$ with discriminant $(2mc-4a)^2-4m^2c^2=16a^2-16amc$, zero iff $c=a/m$. For $xy=k^2$: $x(mx+c)=k^2$ gives $mx^2+cx-k^2=0$ with discriminant $c^2+4mk^2$.
+\end{proof}
+
+\begin{example}
+Find the values of $k$ for which $y=2x+k$ is tangent to $\dfrac{x^2}{4}+y^2=1$.
+\end{example}
+\textbf{Solution.} $a^2=4$, $b^2=1$, $m=2$: $k^2=4\cdot4+1=17$, so $k=\pm\sqrt{17}$. \qed
+
+The tangency condition can also be written in terms of the line $lx+my=n$: it touches the ellipse iff $a^2l^2+b^2m^2=n^2$.
+
+\subsection{Chord of contact}
+
+If $P(x_0,y_0)$ lies outside a conic and the two tangents from $P$ touch at $A$ and $B$, the line $AB$ is the \emph{chord of contact}. Because it is given by the same formula as the tangent at $(x_0,y_0)$ it is easy to remember.
+
+\begin{keyresult}[Chord of contact from $(x_0,y_0)$]
+\begin{align*}
+y^2=4ax:&\quad yy_0=2a(x+x_0), & \frac{x^2}{a^2}+\frac{y^2}{b^2}=1:&\quad\frac{xx_0}{a^2}+\frac{yy_0}{b^2}=1,\\
+\frac{x^2}{a^2}-\frac{y^2}{b^2}=1:&\quad\frac{xx_0}{a^2}-\frac{yy_0}{b^2}=1, & xy=c^2:&\quad xy_0+x_0y=2c^2.
+\end{align*}
+\end{keyresult}
+
+\begin{proof}
+Take the ellipse. Let the points of contact be $(x_1,y_1)$ and $(x_2,y_2)$. The tangent at $(x_i,y_i)$ is $\dfrac{xx_i}{a^2}+\dfrac{yy_i}{b^2}=1$ and passes through $(x_0,y_0)$, so $\dfrac{x_0x_i}{a^2}+\dfrac{y_0y_i}{b^2}=1$ for $i=1,2$. This says that both points of contact lie on the line $\dfrac{x_0x}{a^2}+\dfrac{y_0y}{b^2}=1$, and a line is determined by two points. The other conics are identical.
+\end{proof}
+
+\begin{example}
+Find the chord of contact of the tangents from $(4,3)$ to $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$, and the points of contact.
+\end{example}
+\textbf{Solution.} The chord of contact is $\dfrac{4x}{16}+\dfrac{3y}{9}=1$, i.e.\ $3x+4y=12$. Substituting $y=\dfrac{12-3x}{4}$ into the ellipse: $\dfrac{x^2}{16}+\dfrac{(12-3x)^2}{144}=1$, so $9x^2+144-72x+9x^2=144$, giving $18x(x-4)=0$. The points of contact are $(0,3)$ and $(4,0)$. Check: the tangents there are $y=3$ and $x=4$, which meet at $(4,3)$. \qed
+
+\subsection{Midpoints of parallel chords}
+
+\begin{proposition}
+The midpoints of a family of parallel chords with gradient $m$ lie on a straight line through the centre (or, for the parabola, a line parallel to the axis):
+\begin{align*}
+\text{ellipse: }& y=-\frac{b^2}{a^2m}\,x, &
+\text{hyperbola: }& y=\frac{b^2}{a^2m}\,x, &
+\text{parabola: }& y=\frac{2a}{m}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+Let the chord end at $(x_1,y_1)$ and $(x_2,y_2)$ on the ellipse. Subtracting the two equations of the curve: $\dfrac{x_1^2-x_2^2}{a^2}+\dfrac{y_1^2-y_2^2}{b^2}=0$. Factorise and divide by $x_1-x_2$, using $\dfrac{y_1-y_2}{x_1-x_2}=m$: $\dfrac{x_1+x_2}{a^2}+m\dfrac{y_1+y_2}{b^2}=0$. With the midpoint $(X,Y)$, $\dfrac{X}{a^2}+\dfrac{mY}{b^2}=0$. The hyperbola is similar with a sign change, and for $y^2=4ax$: $(y_1+y_2)m=4a$, so $Y=2a/m$.
+\end{proof}
+
+\begin{exercises}
+\item Find $k$ such that $y=2x+k$ is tangent to $\dfrac{x^2}{4}+y^2=1$.
+\item Find the chord of contact from $(4,3)$ to $\dfrac{x^2}{16}+\dfrac{y^2}{9}=1$ and the points of contact.
+\item Find the chord of contact from $(-2,3)$ to $y^2=4x$.
+\item Find the locus of the midpoints of chords of gradient $2$ in $\dfrac{x^2}{9}+\dfrac{y^2}{4}=1$.
+\item Prove that the line $lx+my=n$ is tangent to $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ if and only if $a^2l^2+b^2m^2=n^2$.
+\item Find the points where $x+y=5$ meets $xy=4$.
+\end{exercises}
+
+%=====================================================================
+\section{Loci and Transformations of Conics}
+%=====================================================================
+
+\subsection{Finding loci}
+
+A \emph{locus} is the set of points satisfying a given condition. There are two standard methods.
+\begin{enumerate}
+  \item \textbf{Geometrical condition:} write the condition in terms of $(x,y)$, square to remove roots, and simplify (as in the focus--directrix examples).
+  \item \textbf{Parametric:} express $x$ and $y$ in terms of a parameter and eliminate it.
+\end{enumerate}
+
+\begin{example}
+A point $P$ moves so that its distance from $(1,0)$ is half its distance from $x=4$. Find its locus.
+\end{example}
+\textbf{Solution.} $4\left[(x-1)^2+y^2\right]=(x-4)^2$, so $3x^2+4y^2=12$, i.e.\ $\dfrac{x^2}{4}+\dfrac{y^2}{3}=1$, an ellipse with $e=\tfrac12$. \qed
+
+\begin{example}
+Find the locus of $P(t+\tfrac1t,\;t-\tfrac1t)$.
+\end{example}
+\textbf{Solution.} $x^2=t^2+2+t^{-2}$ and $y^2=t^2-2+t^{-2}$, so $x^2-y^2=4$, a rectangular hyperbola. \qed
+
+\subsection{Translations and completing the square}
+
+Replacing $x$ by $x-h$ and $y$ by $y-k$ translates a conic by $\begin{pmatrix}h\\k\end{pmatrix}$. To identify a conic from a general equation, complete the square in each variable.
+
+\begin{example}
+Describe the curve $4x^2+9y^2-16x+18y-11=0$.
+\end{example}
+\textbf{Solution.} $4(x^2-4x)+9(y^2+2y)=11$, so $4(x-2)^2-16+9(y+1)^2-9=11$, giving $4(x-2)^2+9(y+1)^2=36$, i.e.\ $\dfrac{(x-2)^2}{9}+\dfrac{(y+1)^2}{4}=1$. An ellipse with centre $(2,-1)$, $a=3$, $b=2$, $e=\dfrac{\sqrt5}{3}$ and foci $(2\pm\sqrt5,\,-1)$. \qed
+
+\begin{example}
+Describe the curve $x^2-4y^2+6x+8y-11=0$.
+\end{example}
+\textbf{Solution.} $(x+3)^2-9-4\left[(y-1)^2-1\right]=11$, so $(x+3)^2-4(y-1)^2=16$, i.e.\ $\dfrac{(x+3)^2}{16}-\dfrac{(y-1)^2}{4}=1$. A hyperbola with centre $(-3,1)$, $a=4$, $b=2$, $e=\dfrac{\sqrt5}{2}$ and asymptotes $y-1=\pm\tfrac12(x+3)$. \qed
+
+\begin{example}
+Describe $y^2-4y-8x+20=0$.
+\end{example}
+\textbf{Solution.} $(y-2)^2-4-8x+20=0$ gives $(y-2)^2=8(x-2)$. A parabola with vertex $(2,2)$, $a=2$, focus $(4,2)$ and directrix $x=0$. \qed
+
+\subsection{Stretches, reflections and rotations}
+
+\begin{itemize}
+  \item A stretch of scale factor $p$ parallel to the $x$-axis replaces $x$ by $x/p$ in the equation; a stretch of scale factor $q$ parallel to the $y$-axis replaces $y$ by $y/q$.
+  \item The matrix $\begin{pmatrix}a&0\\0&b\end{pmatrix}$ maps the unit circle $x^2+y^2=1$ to the ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$. Every ellipse is therefore a stretched circle.
+  \item Reflecting in $y=x$ swaps $x$ and $y$: $y^2=4ax$ becomes $x^2=4ay$, and $xy=c^2$ is unchanged.
+  \item Rotating $\dfrac{x^2}{a^2}-\dfrac{y^2}{a^2}=1$ through $45^\circ$ gives $xy=\dfrac{a^2}2$.
+\end{itemize}
+
+\begin{example}
+The parabola $y^2=4x$ is reflected in $y=x$ and then translated by $\begin{pmatrix}3\\-1\end{pmatrix}$. Find the equation of the image.
+\end{example}
+\textbf{Solution.} The reflection gives $x^2=4y$. Translation replaces $x\to x-3$ and $y\to y+1$: $(x-3)^2=4(y+1)$. \qed
+
+\begin{exercises}
+\item Find the locus of a point whose distance from $(1,0)$ is half its distance from $x=4$.
+\item Describe the curve $9x^2+4y^2-36x+8y+4=0$, giving centre, eccentricity and foci.
+\item Describe the curve $y^2-4y-8x+20=0$.
+\item The parabola $y^2=4x$ is reflected in $y=x$ and then translated by $\begin{pmatrix}3\\-1\end{pmatrix}$. Find the equation of the image.
+\item Eliminate $t$ from $x=t+\tfrac1t$, $y=t-\tfrac1t$ and identify the curve.
+\end{exercises}
+
+%=====================================================================
+\part{Hyperbolic Functions}
+%=====================================================================
+
+\section{Definitions and Graphs}
+
+\subsection{The six hyperbolic functions}
+
+The hyperbolic functions are built from the exponential function $e^x$. Just as $\cos x$ and $\sin x$ are the even and odd parts of $e^{ix}$, $\cosh x$ and $\sinh x$ are the even and odd parts of $e^{x}$.
+
+\begin{definition}
+For real $x$,
+\[
+\sinh x=\frac{e^x-e^{-x}}{2},\qquad
+\cosh x=\frac{e^x+e^{-x}}{2},\qquad
+\tanh x=\frac{\sinh x}{\cosh x}=\frac{e^x-e^{-x}}{e^x+e^{-x}}.
+\]
+The reciprocal functions are
+\[
+\sech x=\frac1{\cosh x},\qquad \cosech x=\frac1{\sinh x}\;(x\ne0),\qquad \coth x=\frac{\cosh x}{\sinh x}=\frac1{\tanh x}\;(x\ne0).
+\]
+The names are read ``shine'', ``cosh'', ``tanch'' (or ``than''), ``sech'', ``cosech'' and ``coth''.
+\end{definition}
+
+Immediately from the definitions:
+\begin{itemize}
+  \item $\cosh x+\sinh x=e^x$ and $\cosh x-\sinh x=e^{-x}$.
+  \item $\cosh$ is even; $\sinh$ and $\tanh$ are odd.
+  \item $\cosh0=1$, $\sinh0=0$, $\tanh0=0$.
+\end{itemize}
+
+\begin{example}
+Evaluate $\sinh(\ln3)$, $\cosh(\ln3)$ and $\tanh(\ln3)$.
+\end{example}
+\textbf{Solution.} $e^{\ln3}=3$ and $e^{-\ln3}=\tfrac13$. So $\sinh(\ln3)=\dfrac{3-\frac13}{2}=\dfrac43$, $\cosh(\ln3)=\dfrac{3+\frac13}{2}=\dfrac53$ and $\tanh(\ln3)=\dfrac45$. \qed
+
+\subsection{Graphs and properties}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \draw[gray!35,very thin] (-3.2,-3.6) grid (3.2,3.6);
+  \draw[->] (-3.2,0)--(3.35,0) node[right]{$x$};
+  \draw[->] (0,-3.6)--(0,3.75) node[above]{$y$};
+  \begin{scope}
+    \clip (-3.2,-3.6) rectangle (3.2,3.6);
+    \draw[thick,blue!70!black,domain=-2.1:2.1,samples=80,smooth,variable=\t] plot ({\t},{sinh(\t)});
+    \draw[thick,red!70!black,domain=-2.1:2.1,samples=80,smooth,variable=\t] plot ({\t},{cosh(\t)});
+    \draw[thick,green!50!black,domain=-3.2:3.2,samples=80,smooth,variable=\t] plot ({\t},{tanh(\t)});
+    \draw[dashed,green!50!black] (-3.2,1)--(3.2,1);
+    \draw[dashed,green!50!black] (-3.2,-1)--(3.2,-1);
+  \end{scope}
+  \node[blue!70!black,font=\small] at (2.45,3.3) {$\sinh x$};
+  \node[red!70!black,font=\small] at (-2.45,3.3) {$\cosh x$};
+  \node[green!50!black,font=\small] at (2.6,0.65) {$\tanh x$};
+\end{tikzpicture}
+\caption{The graphs of $\sinh x$, $\cosh x$ and $\tanh x$. The asymptotes of $\tanh$ are $y=\pm1$.}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Key properties of the hyperbolic functions.}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\sinh x$ & $\cosh x$ & $\tanh x$ \\
+\midrule
+Domain & $\R$ & $\R$ & $\R$ \\
+Range & $\R$ & $[1,\infty)$ & $(-1,1)$ \\
+Symmetry & odd & even & odd \\
+One-to-one? & yes & no (min at $x=0$) & yes \\
+Behaviour as $x\to\infty$ & $\sim\tfrac12e^x$ & $\sim\tfrac12e^x$ & $\to1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The graph of $\cosh x$ has the shape of a hanging chain, called a \emph{catenary} (from the Latin for chain). The curve $y=a\cosh(x/a)$ is exactly the shape taken by a uniform flexible cable under gravity.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \draw[gray!35,very thin] (-3.2,-3.6) grid (3.2,3.6);
+  \draw[->] (-3.2,0)--(3.35,0) node[right]{$x$};
+  \draw[->] (0,-3.6)--(0,3.75) node[above]{$y$};
+  \begin{scope}
+    \clip (-3.2,-3.6) rectangle (3.2,3.6);
+    \draw[thick,blue!70!black,domain=-3.1:3.1,samples=80,smooth,variable=\t] plot ({\t},{1/cosh(\t)});
+    \draw[thick,red!70!black,domain=0.28:3.1,samples=80,smooth,variable=\t] plot ({\t},{1/sinh(\t)});
+    \draw[thick,red!70!black,domain=-3.1:-0.28,samples=80,smooth,variable=\t] plot ({\t},{1/sinh(\t)});
+    \draw[thick,green!50!black,domain=0.3:3.1,samples=80,smooth,variable=\t] plot ({\t},{1/tanh(\t)});
+    \draw[thick,green!50!black,domain=-3.1:-0.3,samples=80,smooth,variable=\t] plot ({\t},{1/tanh(\t)});
+  \end{scope}
+  \node[blue!70!black,font=\small] at (1.0,1.2) {$\sech x$};
+  \node[red!70!black,font=\small] at (-1.7,-1.5) {$\cosech x$};
+  \node[green!50!black,font=\small] at (2.45,1.55) {$\coth x$};
+\end{tikzpicture}
+\caption{The reciprocal functions $\sech x$, $\cosech x$ and $\coth x$.}
+\end{figure}
+
+\subsection{Why ``hyperbolic''?}
+
+For every real $t$, the point $(\cosh t,\sinh t)$ lies on the hyperbola $x^2-y^2=1$, because $\cosh^2t-\sinh^2t=1$ (proved in the next chapter). This is the exact analogue of $(\cos t,\sin t)$ lying on the circle $x^2+y^2=1$. In both cases the parameter equals \emph{twice the area of the sector} swept out from the vertex $(1,0)$; see Example~\ref{ex:sectorarea}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.6]
+  \draw[->] (-0.4,0)--(3.2,0) node[right]{$x$};
+  \draw[->] (0,-1.9)--(0,1.9) node[above]{$y$};
+  \fill[blue!15] (0,0)--(1,0)--plot[domain=0:1.1,samples=40,smooth]({cosh(\x)},{sinh(\x)})--cycle;
+  \draw[thick,blue!70!black,domain=-1.45:1.45,samples=60,smooth,variable=\t] plot ({cosh(\t)},{sinh(\t)});
+  \draw[dashed,gray] (0,0)--(3,1.9);
+  \draw[dashed,gray] (0,-1.9)--(3,0);
+  \draw[dashed,gray] (0,0)--(3,-1.9);
+  \pgfmathsetmacro{\px}{cosh(1.1)}\pgfmathsetmacro{\py}{sinh(1.1)}
+  \draw (0,0)--(\px,\py);
+  \fill (\px,\py) circle (1.2pt) node[above left]{$(\cosh t,\sinh t)$};
+  \fill (1,0) circle (1.2pt) node[below]{$1$};
+  \node[font=\small] at (0.9,0.28) {$\tfrac t2$};
+\end{tikzpicture}
+\caption{The unit hyperbola $x^2-y^2=1$ and the sector of area $t/2$.}
+\end{figure}
+
+\begin{exercises}
+\item Evaluate $\sinh(\ln3)$, $\cosh(\ln3)$ and $\tanh(\ln3)$ using the definitions.
+\item Show that $\cosh x\ge1$ for all $x$ and that $|\tanh x|<1$ for all $x$.
+\item Sketch $y=\sech x$ and state its range.
+\end{exercises}
+
+%=====================================================================
+\section{Hyperbolic Identities}
+%=====================================================================
+
+\subsection{The fundamental identity}
+
+\begin{theorem}\label{thm:fund}
+For all real $x$,
+\[
+\cosh^2x-\sinh^2x=1.
+\]
+\end{theorem}
+
+\begin{proof}
+$\cosh^2x-\sinh^2x=\dfrac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}{4}=\dfrac{4e^xe^{-x}}{4}=1$.
+\end{proof}
+
+Dividing by $\cosh^2x$ and by $\sinh^2x$ respectively gives two more:
+\[
+1-\tanh^2x=\sech^2x,\qquad \coth^2x-1=\cosech^2x.
+\]
+
+\subsection{Addition and double-angle formulae}
+
+\begin{keyresult}[Addition formulae]
+\begin{align*}
+\sinh(A\pm B)&=\sinh A\cosh B\pm\cosh A\sinh B,\\
+\cosh(A\pm B)&=\cosh A\cosh B\pm\sinh A\sinh B,\\
+\tanh(A\pm B)&=\frac{\tanh A\pm\tanh B}{1\pm\tanh A\tanh B}.
+\end{align*}
+\end{keyresult}
+
+\begin{proof}
+For $\cosh(A+B)$, expand the right-hand side with $\cosh A=\tfrac12(e^A+e^{-A})$ etc.:
+\begin{align*}
+&\cosh A\cosh B+\sinh A\sinh B\\
+&=\tfrac14\left[(e^A+e^{-A})(e^B+e^{-B})+(e^A-e^{-A})(e^B-e^{-B})\right]\\
+&=\tfrac14\left[2e^{A+B}+2e^{-A-B}\right]=\cosh(A+B).
+\end{align*}
+The other sum and difference formulae are proved in the same way, and the $\tanh$ formula follows by dividing $\sinh(A\pm B)$ by $\cosh(A\pm B)$ and dividing numerator and denominator by $\cosh A\cosh B$.
+\end{proof}
+
+Setting $B=A$:
+
+\begin{keyresult}[Double-angle formulae]
+\begin{align*}
+\sinh2x&=2\sinh x\cosh x,\\
+\cosh2x&=\cosh^2x+\sinh^2x=2\cosh^2x-1=1+2\sinh^2x,\\
+\tanh2x&=\frac{2\tanh x}{1+\tanh^2x}.
+\end{align*}
+\end{keyresult}
+
+Rearranging the last two forms of $\cosh 2x$ gives the useful half-angle (``power-reducing'') identities
+\[
+\cosh^2x=\tfrac12(\cosh2x+1),\qquad \sinh^2x=\tfrac12(\cosh2x-1).
+\]
+
+\subsection{Osborn's rule}
+
+Hyperbolic identities mirror trigonometric ones, and \textbf{Osborn's rule} converts one into the other: \emph{replace each trigonometric function by the corresponding hyperbolic function, and change the sign of every term that contains a product (or square) of two $\sinh$'s}. For example,
+\begin{align*}
+\cos^2x+\sin^2x=1&\;\longrightarrow\;\cosh^2x-\sinh^2x=1,\\
+\cos(A+B)=\cos A\cos B-\sin A\sin B&\;\longrightarrow\;\cosh(A+B)=\cosh A\cosh B+\sinh A\sinh B,\\
+\sin3x=3\sin x-4\sin^3x&\;\longrightarrow\;\sinh3x=3\sinh x+4\sinh^3x.
+\end{align*}
+In the last line, $\sin^3x=\sin x\cdot\sin^2x$ contains the product $\sin x\cdot\sin x$ of two sines, so the sign of that term changes: $-4\sin^3x\to+4\sinh^3x$. Osborn's rule is a memory aid, not a proof, so in an exam you should verify a formula from the exponential definitions if the question says ``prove''.
+
+\begin{example}
+Prove that $\cosh3x=4\cosh^3x-3\cosh x$.
+\end{example}
+\textbf{Solution.} $\cosh3x=\cosh(2x+x)=\cosh2x\cosh x+\sinh2x\sinh x$. Using $\cosh2x=2\cosh^2x-1$ and $\sinh2x\sinh x=2\sinh^2x\cosh x=2(\cosh^2x-1)\cosh x$:
+\[
+\cosh3x=(2\cosh^2x-1)\cosh x+2(\cosh^2x-1)\cosh x=4\cosh^3x-3\cosh x.\qquad\qed
+\]
+
+\begin{example}
+Prove that $(\cosh x+\sinh x)^n=\cosh nx+\sinh nx$ for integer $n$.
+\end{example}
+\textbf{Solution.} $\cosh x+\sinh x=e^x$, so the left side is $e^{nx}=\cosh nx+\sinh nx$. \qed
+
+\subsection{Solving hyperbolic equations}
+
+Two strategies are used. Either use identities to obtain a quadratic in one function, or substitute the exponential definitions to obtain a quadratic in $u=e^x$ (remembering $u>0$).
+
+\begin{example}
+Solve $\cosh2x-3\sinh x=3$.
+\end{example}
+\textbf{Solution.} With $\cosh2x=1+2\sinh^2x$: $2\sinh^2x-3\sinh x-2=0$, i.e.\ $(2\sinh x+1)(\sinh x-2)=0$. So $\sinh x=2$ or $\sinh x=-\tfrac12$, giving $x=\ln(2+\sqrt5)$ or $x=\ln\left(\dfrac{\sqrt5-1}{2}\right)$. \qed
+
+\begin{example}
+Solve $5\sinh x-2\cosh x=7$.
+\end{example}
+\textbf{Solution.} With $u=e^x$: $\tfrac52(u-u^{-1})-(u+u^{-1})=7$, i.e.\ $3u-7u^{-1}=14$, so $3u^2-14u-7=0$ and $u=\dfrac{7\pm\sqrt{70}}{3}$. Only the positive root is valid, so $x=\ln\left(\dfrac{7+\sqrt{70}}{3}\right)\approx1.63$. \qed
+
+\begin{exercises}
+\item Given $\sinh x=\tfrac34$, find $\cosh x$, $\tanh x$ and $x$ in exact form.
+\item Prove from the exponential definitions that $\cosh(A+B)=\cosh A\cosh B+\sinh A\sinh B$.
+\item Prove that $\cosh3x=4\cosh^3x-3\cosh x$.
+\item Prove that $\sech^2x=1-\tanh^2x$.
+\item Solve $\cosh2x-3\sinh x=3$.
+\item Solve $5\sinh x-2\cosh x=7$.
+\item Solve $4\cosh x+\sinh x=5$, giving exact answers.
+\item Prove that $(\cosh x+\sinh x)^n=\cosh nx+\sinh nx$.
+\end{exercises}
+
+%=====================================================================
+\section{Inverse Hyperbolic Functions}
+%=====================================================================
+
+\subsection{Definitions and graphs}
+
+Because $\sinh$ and $\tanh$ are strictly increasing, they have inverses on all of $\R$ (or its image). $\cosh$ is not one-to-one, so its inverse is defined on $x\ge0$ only.
+
+\begin{definition}
+\begin{align*}
+y=\arsinh x&\iff x=\sinh y&&(x\in\R),\\
+y=\arcosh x&\iff x=\cosh y,\;y\ge0&&(x\ge1),\\
+y=\artanh x&\iff x=\tanh y&&(-1<x<1).
+\end{align*}
+These are also written $\sinh^{-1}x$, $\cosh^{-1}x$, $\tanh^{-1}x$.
+\end{definition}
+
+\subsection{Logarithmic forms}
+
+\begin{keyresult}[Logarithmic forms]
+\begin{align*}
+\arsinh x&=\ln\left(x+\sqrt{x^2+1}\right),&& x\in\R,\\
+\arcosh x&=\ln\left(x+\sqrt{x^2-1}\right),&& x\ge1,\\
+\artanh x&=\tfrac12\ln\left(\frac{1+x}{1-x}\right),&& |x|<1.
+\end{align*}
+\end{keyresult}
+
+\begin{proof}
+Let $y=\arsinh x$, so $x=\dfrac{e^y-e^{-y}}2$. With $u=e^y>0$, $u^2-2xu-1=0$, so $u=x\pm\sqrt{x^2+1}$. Since $u>0$ and $\sqrt{x^2+1}>|x|$, only the plus sign is possible, giving $y=\ln(x+\sqrt{x^2+1})$.
+
+For $\arcosh$: $x=\cosh y$ gives $u^2-2xu+1=0$, so $u=x\pm\sqrt{x^2-1}$. These roots are reciprocals (product $1$); the condition $y\ge0$ means $u\ge1$, which selects the plus sign.
+
+For $\artanh$: $x=\tanh y=\dfrac{u-u^{-1}}{u+u^{-1}}=\dfrac{u^2-1}{u^2+1}$, so $x(u^2+1)=u^2-1$, giving $u^2=\dfrac{1+x}{1-x}$ and $y=\tfrac12\ln\dfrac{1+x}{1-x}$.
+\end{proof}
+
+\begin{example}
+Express $\arsinh2$, $\arcosh2$ and $\artanh\tfrac12$ as logarithms.
+\end{example}
+\textbf{Solution.} $\arsinh2=\ln(2+\sqrt5)$; $\arcosh2=\ln(2+\sqrt3)$; $\artanh\tfrac12=\tfrac12\ln\dfrac{3/2}{1/2}=\tfrac12\ln3$. \qed
+
+\begin{example}
+Evaluate $\arsinh\tfrac34$.
+\end{example}
+\textbf{Solution.} $\sqrt{\tfrac9{16}+1}=\tfrac54$, so $\arsinh\tfrac34=\ln\left(\tfrac34+\tfrac54\right)=\ln2$. \qed
+
+\begin{exercises}
+\item Write $\arsinh2$, $\arcosh2$ and $\artanh\tfrac12$ in logarithmic form.
+\item Prove that $\artanh x=\tfrac12\ln\dfrac{1+x}{1-x}$ for $|x|<1$.
+\item Solve $\tanh x=\tfrac35$.
+\item Evaluate $\arsinh\tfrac34$ exactly.
+\item Prove that $\arcosh x=\ln\left(x+\sqrt{x^2-1}\right)$ for $x\ge1$, and explain why the other root is rejected.
+\end{exercises}
+
+%=====================================================================
+\section{Differentiation of Hyperbolic Functions}
+%=====================================================================
+
+\subsection{Derivatives of $\sinh$, $\cosh$, $\tanh$ and the reciprocals}
+
+\begin{keyresult}[Derivatives]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}lll@{}}
+$\dfrac{\dd}{\dd x}\sinh x=\cosh x$ & $\dfrac{\dd}{\dd x}\cosh x=\sinh x$ & $\dfrac{\dd}{\dd x}\tanh x=\sech^2x$ \\
+$\dfrac{\dd}{\dd x}\sech x=-\sech x\tanh x$ & $\dfrac{\dd}{\dd x}\cosech x=-\cosech x\coth x$ & $\dfrac{\dd}{\dd x}\coth x=-\cosech^2x$
+\end{tabular}
+\end{keyresult}
+
+\begin{proof}
+$\dfrac{\dd}{\dd x}\sinh x=\dfrac{e^x+e^{-x}}{2}=\cosh x$ and $\dfrac{\dd}{\dd x}\cosh x=\dfrac{e^x-e^{-x}}{2}=\sinh x$. By the quotient rule,
+\[
+\frac{\dd}{\dd x}\tanh x=\frac{\cosh x\cosh x-\sinh x\sinh x}{\cosh^2x}=\frac{1}{\cosh^2x}=\sech^2x.
+\]
+For $\sech x=(\cosh x)^{-1}$ the chain rule gives $-(\cosh x)^{-2}\sinh x=-\sech x\tanh x$, and the other two are identical in method.
+\end{proof}
+
+Notice that, unlike trigonometry, the derivative of $\cosh$ is $+\sinh$ (no minus sign), and $\sinh$ and $\cosh$ are each their own second derivative: $y=\sinh x$ and $y=\cosh x$ both satisfy $y''=y$.
+
+\begin{example}
+Differentiate (a) $x^2\sinh3x$; (b) $\ln(\cosh x)$; (c) $\tanh^2x$.
+\end{example}
+\textbf{Solution.} (a) By the product rule, $2x\sinh3x+3x^2\cosh3x$. (b) $\dfrac{\sinh x}{\cosh x}=\tanh x$. (c) $2\tanh x\sech^2x$. \qed
+
+\subsection{Derivatives of inverse hyperbolic functions}
+
+\begin{keyresult}[Derivatives of inverses]
+\begin{align*}
+\frac{\dd}{\dd x}\arsinh x&=\frac1{\sqrt{x^2+1}}, &
+\frac{\dd}{\dd x}\arcosh x&=\frac1{\sqrt{x^2-1}}\;(x>1), &
+\frac{\dd}{\dd x}\artanh x&=\frac1{1-x^2}\;(|x|<1).
+\end{align*}
+More generally, $\dfrac{\dd}{\dd x}\arsinh\dfrac xa=\dfrac1{\sqrt{x^2+a^2}}$, $\dfrac{\dd}{\dd x}\arcosh\dfrac xa=\dfrac1{\sqrt{x^2-a^2}}$ and $\dfrac{\dd}{\dd x}\artanh\dfrac xa=\dfrac a{a^2-x^2}$.
+\end{keyresult}
+
+\begin{proof}
+Let $y=\arsinh x$, so $x=\sinh y$ and $\dfrac{\dd x}{\dd y}=\cosh y=\sqrt{1+\sinh^2y}=\sqrt{1+x^2}$ (positive root since $\cosh y>0$). Hence $\dfrac{\dd y}{\dd x}=\dfrac1{\sqrt{1+x^2}}$. For $y=\arcosh x$ ($y>0$), $\dfrac{\dd x}{\dd y}=\sinh y=\sqrt{\cosh^2y-1}=\sqrt{x^2-1}$. For $y=\artanh x$, $\dfrac{\dd x}{\dd y}=\sech^2y=1-\tanh^2y=1-x^2$.
+\end{proof}
+
+\begin{example}
+Differentiate $\arsinh(\tan x)$ for $-\tfrac\pi2<x<\tfrac\pi2$.
+\end{example}
+\textbf{Solution.} By the chain rule, $\dfrac{\sec^2x}{\sqrt{1+\tan^2x}}=\dfrac{\sec^2x}{\sec x}=\sec x$, since $\sec x>0$ on this interval. \qed
+
+\subsection{Stationary points}
+
+\begin{example}
+Find the minimum value of $y=5\cosh x-4\sinh x$.
+\end{example}
+\textbf{Solution.} $\dfrac{\dd y}{\dd x}=5\sinh x-4\cosh x=0$ gives $\tanh x=\tfrac45$, so $x=\artanh\tfrac45=\tfrac12\ln\dfrac{9/5}{1/5}=\ln3$. At $x=\ln3$, $\cosh x=\tfrac53$ and $\sinh x=\tfrac43$, so $y=\tfrac{25}3-\tfrac{16}3=3$. Since $y''=y=3>0$ it is a minimum, and the minimum value is $3$. \qed
+
+\begin{exercises}
+\item Differentiate: (a) $x\cosh2x$; (b) $\ln(\sinh x)$; (c) $\arsinh2x$; (d) $\tanh3x$; (e) $\artanh(x^2)$.
+\item Prove that $\dfrac{\dd}{\dd x}\sech x=-\sech x\tanh x$.
+\item Find the minimum value of $5\cosh x-4\sinh x$ and the value of $x$ at which it occurs.
+\item Prove that $\dfrac{\dd}{\dd x}\arcosh x=\dfrac1{\sqrt{x^2-1}}$ for $x>1$.
+\item Differentiate $\arsinh(\tan x)$ for $-\tfrac\pi2<x<\tfrac\pi2$.
+\item Show that $y=\cosh kx$ satisfies $\dfrac{\dd^2y}{\dd x^2}=k^2y$.
+\end{exercises}
+
+%=====================================================================
+\section{Integration of Hyperbolic Functions}
+%=====================================================================
+
+\subsection{Basic integrals}
+
+Reversing the derivatives:
+\begin{align*}
+\int\sinh x\,\dd x&=\cosh x+C, & \int\cosh x\,\dd x&=\sinh x+C,\\
+\int\sech^2x\,\dd x&=\tanh x+C, & \int\tanh x\,\dd x&=\ln(\cosh x)+C,\\
+\int\coth x\,\dd x&=\ln|\sinh x|+C, & \int\cosech^2x\,\dd x&=-\coth x+C.
+\end{align*}
+Hyperbolic powers are handled with the identities of Chapter~9: odd powers by peeling off one factor and using $\cosh^2-\sinh^2=1$, even powers by the double-angle formulae.
+
+\begin{example}
+Find $\int\cosh^3x\,\dd x$ and $\int\sinh^2x\,\dd x$.
+\end{example}
+\textbf{Solution.} $\cosh^3x=(1+\sinh^2x)\cosh x$, so $\int\cosh^3x\,\dd x=\sinh x+\tfrac13\sinh^3x+C$. Using $\sinh^2x=\tfrac12(\cosh2x-1)$, $\int\sinh^2x\,\dd x=\tfrac14\sinh2x-\tfrac x2+C$. \qed
+
+\begin{example}
+Find $\int x\sinh x\,\dd x$.
+\end{example}
+\textbf{Solution.} By parts with $u=x$, $v'=\sinh x$: $x\cosh x-\int\cosh x\,\dd x=x\cosh x-\sinh x+C$. \qed
+
+\subsection{Integrals giving inverse hyperbolic functions}
+
+\begin{keyresult}[Standard results (with $a>0$)]
+\begin{align*}
+\int\frac{\dd x}{\sqrt{x^2+a^2}}&=\arsinh\frac xa+C=\ln\left(x+\sqrt{x^2+a^2}\right)+C,\\[0.3em]
+\int\frac{\dd x}{\sqrt{x^2-a^2}}&=\arcosh\frac xa+C=\ln\left(x+\sqrt{x^2-a^2}\right)+C\quad(x>a),\\[0.3em]
+\int\frac{\dd x}{a^2-x^2}&=\frac1a\artanh\frac xa+C=\frac1{2a}\ln\left|\frac{a+x}{a-x}\right|+C,\\[0.3em]
+\int\frac{\dd x}{x^2-a^2}&=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C.
+\end{align*}
+\end{keyresult}
+
+\begin{proof}
+The first three follow by reading off the derivatives of the inverse functions (or by the substitutions $x=a\sinh u$, $x=a\cosh u$ for the first two: for example $x=a\sinh u$ gives $\dd x=a\cosh u\,\dd u$ and $\sqrt{x^2+a^2}=a\cosh u$, so the integral is $\int\dd u=u=\arsinh\frac xa$). The fourth is $-\dfrac{1}{a^2-x^2}$ integrated, or by partial fractions $\dfrac{1}{x^2-a^2}=\dfrac{1}{2a}\left(\dfrac{1}{x-a}-\dfrac{1}{x+a}\right)$.
+\end{proof}
+
+Integrals that look like these after completing the square or a linear substitution are handled in the same way.
+
+\begin{example}
+Find (a) $\int\dfrac{\dd x}{\sqrt{4x^2+9}}$; (b) $\int\dfrac{\dd x}{\sqrt{x^2+4x+13}}$; (c) $\int\dfrac{\dd x}{9-4x^2}$.
+\end{example}
+\textbf{Solution.}
+(a) $\dfrac{1}{\sqrt{4x^2+9}}=\dfrac12\cdot\dfrac{1}{\sqrt{x^2+\frac94}}$, so the integral is $\tfrac12\arsinh\dfrac{2x}{3}+C$.\\
+(b) $x^2+4x+13=(x+2)^2+9$, so the integral is $\arsinh\dfrac{x+2}{3}+C$.\\
+(c) $\dfrac{1}{9-4x^2}=\dfrac14\cdot\dfrac{1}{\frac94-x^2}$ with $a=\tfrac32$, so the integral is $\dfrac14\cdot\dfrac13\ln\left|\dfrac{\frac32+x}{\frac32-x}\right|+C=\dfrac1{12}\ln\left|\dfrac{3+2x}{3-2x}\right|+C$. \qed
+
+\subsection{Integrals of $\sqrt{x^2\pm a^2}$}
+
+\begin{keyresult}[Square-root integrals]
+\begin{align*}
+\int\sqrt{x^2+a^2}\,\dd x&=\tfrac12\left[x\sqrt{x^2+a^2}+a^2\arsinh\frac xa\right]+C,\\
+\int\sqrt{x^2-a^2}\,\dd x&=\tfrac12\left[x\sqrt{x^2-a^2}-a^2\arcosh\frac xa\right]+C\quad(x>a).
+\end{align*}
+\end{keyresult}
+
+\begin{proof}
+Let $x=a\sinh u$. Then $\sqrt{x^2+a^2}=a\cosh u$ and $\dd x=a\cosh u\,\dd u$, so the integral is $a^2\int\cosh^2u\,\dd u=\tfrac{a^2}{2}\int(1+\cosh2u)\,\dd u=\tfrac{a^2}{2}(u+\sinh u\cosh u)$. Substituting $\sinh u=x/a$ and $\cosh u=\sqrt{x^2+a^2}/a$ gives the result. For the second, $x=a\cosh u$ gives $a^2\int\sinh^2u\,\dd u=\tfrac{a^2}2(\sinh u\cosh u-u)$.
+\end{proof}
+
+\begin{example}
+Evaluate $\displaystyle\int_0^2\sqrt{x^2+4}\,\dd x$.
+\end{example}
+\textbf{Solution.} With $a=2$: $\tfrac12\left[x\sqrt{x^2+4}+4\arsinh\tfrac x2\right]_0^2=\tfrac12\left[2\cdot2\sqrt2+4\arsinh1\right]=2\sqrt2+2\ln(1+\sqrt2)$. \qed
+
+\begin{example}
+Evaluate $\displaystyle\int_0^3\frac{\dd x}{\sqrt{x^2+16}}$.
+\end{example}
+\textbf{Solution.} $\left[\arsinh\tfrac x4\right]_0^3=\arsinh\tfrac34=\ln\left(\tfrac34+\tfrac54\right)=\ln2$. \qed
+
+\begin{exercises}
+\item Find: (a) $\int\sinh^2x\,\dd x$; (b) $\int\dfrac{\dd x}{\sqrt{x^2+6x+10}}$; (c) $\int\dfrac{\dd x}{9-4x^2}$.
+\item Evaluate $\displaystyle\int_0^2\sqrt{x^2+4}\,\dd x$ in exact form.
+\item Evaluate $\displaystyle\int_2^4\frac{\dd x}{\sqrt{x^2-4}}$.
+\item Find $\int\cosh^3x\,\dd x$.
+\item Find $\int x\sinh x\,\dd x$.
+\item Evaluate $\displaystyle\int_0^3\frac{\dd x}{\sqrt{x^2+16}}$.
+\end{exercises}
+
+%=====================================================================
+\section{Series, Arc Length and Surfaces of Revolution}
+%=====================================================================
+
+\subsection{Maclaurin series}
+
+Since $e^x=\sum_{n\ge0}\dfrac{x^n}{n!}$, taking odd and even parts gives, for all real $x$,
+\[
+\sinh x=x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots,\qquad
+\cosh x=1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots.
+\]
+For the others, the following series hold:
+\begin{align*}
+\tanh x&=x-\frac{x^3}{3}+\frac{2x^5}{15}-\cdots&&(|x|<\tfrac\pi2),\\
+\artanh x&=x+\frac{x^3}{3}+\frac{x^5}{5}+\cdots&&(|x|<1),\\
+\arsinh x&=x-\frac{x^3}{6}+\frac{3x^5}{40}-\cdots&&(|x|<1).
+\end{align*}
+
+\begin{proof}[Derivations]
+For $\tanh$: write $\tanh x=x+\alpha x^3+\beta x^5+\cdots$ and use $\sinh x=\tanh x\cosh x$. Comparing $x^3$: $\alpha+\tfrac12=\tfrac16$, so $\alpha=-\tfrac13$. Comparing $x^5$: $\beta+\tfrac\alpha2+\tfrac1{24}=\tfrac1{120}$, so $\beta=\tfrac2{15}$. For $\artanh$ integrate $\dfrac1{1-x^2}=1+x^2+x^4+\cdots$ term by term. For $\arsinh$ integrate $(1+x^2)^{-1/2}=1-\tfrac12x^2+\tfrac38x^4-\cdots$.
+\end{proof}
+
+\begin{example}
+Find the Maclaurin series of $\ln(\cosh x)$ up to $x^4$.
+\end{example}
+\textbf{Solution.} $\cosh x=1+u$ with $u=\tfrac{x^2}{2}+\tfrac{x^4}{24}+\cdots$. Then $\ln(1+u)=u-\tfrac{u^2}{2}+\cdots=\tfrac{x^2}2+\tfrac{x^4}{24}-\tfrac{x^4}{8}+\cdots=\tfrac{x^2}2-\tfrac{x^4}{12}+\cdots$. \qed
+
+\begin{example}
+Use the series for $\artanh x$ up to $x^5$ to estimate $\ln3$.
+\end{example}
+\textbf{Solution.} $\artanh\tfrac12=\tfrac12\ln3$. The series gives $\tfrac12+\tfrac{1}{3\cdot8}+\tfrac1{5\cdot32}=0.5479$, so $\ln3\approx1.0958$ (true value $1.0986$). \qed
+
+\subsection{Arc length}
+
+For a curve $y=f(x)$, the arc length between $x=\alpha$ and $x=\beta$ is
+\[
+s=\int_\alpha^\beta\sqrt{1+\left(\frac{\dd y}{\dd x}\right)^2}\,\dd x.
+\]
+\begin{example}
+Show that the arc length of $y=a\cosh\dfrac xa$ from $x=0$ to $x=X$ is $a\sinh\dfrac Xa$, and find the arc length of $y=\cosh x$ from $x=0$ to $x=\ln2$.
+\end{example}
+\textbf{Solution.} $y'=\sinh\dfrac xa$, so $1+y'^2=\cosh^2\dfrac xa$ and $s=\int_0^X\cosh\dfrac xa\,\dd x=a\sinh\dfrac Xa$. With $a=1$ and $X=\ln2$: $\sinh(\ln2)=\dfrac{2-\frac12}{2}=\dfrac34$. \qed
+
+\subsection{Surface area and volume of revolution}
+
+Rotating $y=f(x)$ about the $x$-axis between $x=\alpha$ and $x=\beta$ gives
+\[
+V=\pi\int_\alpha^\beta y^2\,\dd x,\qquad
+S=2\pi\int_\alpha^\beta y\sqrt{1+\left(\frac{\dd y}{\dd x}\right)^2}\,\dd x.
+\]
+
+\begin{example}
+The curve $y=\cosh x$, $0\le x\le1$, is rotated about the $x$-axis. Find the surface area.
+\end{example}
+\textbf{Solution.} $y\sqrt{1+y'^2}=\cosh x\cdot\cosh x$, so $S=2\pi\int_0^1\cosh^2x\,\dd x=\pi\int_0^1(1+\cosh2x)\,\dd x=\pi\left[x+\tfrac12\sinh2x\right]_0^1=\pi\left(1+\tfrac12\sinh2\right)\approx8.84$. \qed
+
+\begin{example}
+Find the volume obtained by rotating $y=\sinh x$, $0\le x\le1$, about the $x$-axis.
+\end{example}
+\textbf{Solution.} $V=\pi\int_0^1\sinh^2x\,\dd x=\pi\left[\tfrac14\sinh2x-\tfrac x2\right]_0^1=\pi\left(\tfrac14\sinh2-\tfrac12\right)\approx1.28$. \qed
+
+\begin{exercises}
+\item Derive the Maclaurin series of $\cosh x$ up to $x^6$ from the definition.
+\item Find the Maclaurin series of $\ln(\cosh x)$ up to and including $x^4$.
+\item Use the series for $\artanh x$ up to $x^5$ with $x=\tfrac12$ to estimate $\ln3$.
+\item Find the arc length of $y=\cosh x$ from $x=0$ to $x=\ln2$.
+\item Find the exact surface area when $y=\cosh x$, $0\le x\le1$, is rotated about the $x$-axis.
+\item Find the exact volume when $y=\sinh x$, $0\le x\le1$, is rotated about the $x$-axis.
+\item Show that the arc length of $y=a\cosh\dfrac xa$ from $x=0$ to $x=X$ is $a\sinh\dfrac Xa$.
+\end{exercises}
+
+%=====================================================================
+\section{Worked Problems and Connections}
+%=====================================================================
+
+This chapter ties the two parts together and shows how problems typically mix the techniques.
+
+\begin{example}\label{ex:sectorarea}
+Let $P=(\cosh t_0,\sinh t_0)$ on $x^2-y^2=1$ with $t_0>0$. Show that the area of the region bounded by $OP$, the $x$-axis and the curve is $\tfrac12t_0$.
+\end{example}
+\textbf{Solution.} The region is triangle $O,(\cosh t_0,0),P$ minus the area under the curve from $x=1$ to $x=\cosh t_0$. The triangle has area $\tfrac12\cosh t_0\sinh t_0$. The area under $y=\sqrt{x^2-1}$ is
+\[
+\int_1^{\cosh t_0}\sqrt{x^2-1}\,\dd x=\tfrac12\left[x\sqrt{x^2-1}-\arcosh x\right]_1^{\cosh t_0}=\tfrac12(\cosh t_0\sinh t_0-t_0).
+\]
+The required area is $\tfrac12\cosh t_0\sinh t_0-\tfrac12(\cosh t_0\sinh t_0-t_0)=\tfrac12t_0$. \qed
+
+\begin{example}
+Show that the tangent to $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ at $(a\cosh t,b\sinh t)$ is $\dfrac{x\cosh t}{a}-\dfrac{y\sinh t}{b}=1$.
+\end{example}
+\textbf{Solution.} $\dfrac{\dd y}{\dd x}=\dfrac{b\cosh t}{a\sinh t}$. The tangent is $y-b\sinh t=\dfrac{b\cosh t}{a\sinh t}(x-a\cosh t)$. Dividing by $b$ and multiplying by $\sinh t$: $\dfrac{y\sinh t}{b}-\sinh^2t=\dfrac{x\cosh t}{a}-\cosh^2t$, so $\dfrac{x\cosh t}a-\dfrac{y\sinh t}b=\cosh^2t-\sinh^2t=1$. \qed
+
+\begin{example}
+Express $13\cosh x-12\sinh x$ in the form $R\cosh(x-\alpha)$ and hence solve $13\cosh x-12\sinh x=13$.
+\end{example}
+\textbf{Solution.} $R\cosh(x-\alpha)=R\cosh\alpha\cosh x-R\sinh\alpha\sinh x$. Matching: $R\cosh\alpha=13$, $R\sinh\alpha=12$. Then $R^2=13^2-12^2=25$, so $R=5$ and $\tanh\alpha=\tfrac{12}{13}$, giving $\alpha=\tfrac12\ln\dfrac{25/13}{1/13}=\ln5$. Thus $13\cosh x-12\sinh x=5\cosh(x-\ln5)$. For the equation, $\cosh(x-\ln5)=\tfrac{13}5$, so $x-\ln5=\pm\arcosh\tfrac{13}5=\pm\ln\left(\tfrac{13}5+\tfrac{12}5\right)=\pm\ln5$, i.e.\ $x=0$ or $x=2\ln5$. \qed
+
+\begin{example}
+Find the area under $y=\dfrac1{\sqrt{x^2+9}}$ between $x=0$ and $x=4$.
+\end{example}
+\textbf{Solution.} $\left[\arsinh\tfrac x3\right]_0^4=\arsinh\tfrac43=\ln\left(\tfrac43+\tfrac53\right)=\ln3$. \qed
+
+\begin{exercises}
+\item Express $13\cosh x-12\sinh x$ in the form $R\cosh(x-\alpha)$ and solve $13\cosh x-12\sinh x=13$.
+\item Find the area under $y=\dfrac1{\sqrt{x^2+9}}$ from $x=0$ to $x=4$.
+\item A cable hangs in the shape $y=10\cosh\dfrac x{10}$ between $x=-10$ and $x=10$. Find its length.
+\item Derive the equation of the normal to $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ at $(a\cosh t,b\sinh t)$.
+\end{exercises}
+
+%=====================================================================
+\section{Formula Summary}
+%=====================================================================
+
+\subsection{Conics}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\small
+\begin{tabular}{@{}p{2.4cm}p{3.2cm}p{4.3cm}p{4.6cm}@{}}
+\toprule
+ & Parabola $y^2=4ax$ & Ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ & Hyperbola $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ \\
+\midrule
+Parametric & $(at^2,2at)$ & $(a\cos\theta,b\sin\theta)$ & $(a\sec\theta,b\tan\theta)$, $(a\cosh t,b\sinh t)$ \\
+$e$ & $1$ & $\sqrt{1-b^2/a^2}$ & $\sqrt{1+b^2/a^2}$ \\
+Foci & $(a,0)$ & $(\pm ae,0)$ & $(\pm ae,0)$ \\
+Directrices & $x=-a$ & $x=\pm a/e$ & $x=\pm a/e$ \\
+Tangent & $ty=x+at^2$ & $\frac{x\cos\theta}a+\frac{y\sin\theta}b=1$ & $\frac{x\sec\theta}a-\frac{y\tan\theta}b=1$ \\
+Normal & $y+tx=2at+at^3$ & $ax\sin\theta-by\cos\theta=(a^2-b^2)\sin\theta\cos\theta$ & $ax\sin\theta+by=(a^2+b^2)\tan\theta$ \\
+Tangent at $(x_1,y_1)$ & $yy_1=2a(x+x_1)$ & $\frac{xx_1}{a^2}+\frac{yy_1}{b^2}=1$ & $\frac{xx_1}{a^2}-\frac{yy_1}{b^2}=1$ \\
+Tangency of $y=mx+c$ & $c=a/m$ & $c^2=a^2m^2+b^2$ & $c^2=a^2m^2-b^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Rectangular hyperbola $xy=c^2$:} point $(ct,c/t)$; tangent $x+t^2y=2ct$; normal $t^3x-ty=c(t^4-1)$; chord $x+t_1t_2y=c(t_1+t_2)$; $e=\sqrt2$; foci $\pm(c\sqrt2,c\sqrt2)$; directrices $x+y=\pm c\sqrt2$.
+
+\textbf{Parabola chord:} $2x-(t_1+t_2)y+2at_1t_2=0$; focal chord iff $t_1t_2=-1$; normal at $t$ meets curve again at $-t-\tfrac2t$.
+
+\textbf{Focal distances:} ellipse $PS+PS'=2a$; hyperbola $|PS-PS'|=2a$.
+
+\subsection{Hyperbolic functions}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\small
+\begin{tabular}{@{}ll@{}}
+Definitions & $\sinh x=\tfrac{e^x-e^{-x}}2,\;\cosh x=\tfrac{e^x+e^{-x}}2,\;\tanh x=\tfrac{\sinh x}{\cosh x}$ \\
+Identities & $\cosh^2x-\sinh^2x=1,\quad1-\tanh^2x=\sech^2x,\quad\coth^2x-1=\cosech^2x$ \\
+Addition & $\sinh(A\pm B)=\sinh A\cosh B\pm\cosh A\sinh B$ \\
+ & $\cosh(A\pm B)=\cosh A\cosh B\pm\sinh A\sinh B$ \\
+Double angle & $\sinh2x=2\sinh x\cosh x,\quad\cosh2x=\cosh^2x+\sinh^2x=2\cosh^2x-1=1+2\sinh^2x$ \\
+Logarithmic forms & $\arsinh x=\ln(x+\sqrt{x^2+1}),\;\arcosh x=\ln(x+\sqrt{x^2-1}),\;\artanh x=\tfrac12\ln\tfrac{1+x}{1-x}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$f(x)$ & $f'(x)$ & Related integral \\
+\midrule
+$\sinh x$ & $\cosh x$ & $\int\sinh x\,\dd x=\cosh x$ \\
+$\cosh x$ & $\sinh x$ & $\int\cosh x\,\dd x=\sinh x$ \\
+$\tanh x$ & $\sech^2x$ & $\int\sech^2x\,\dd x=\tanh x$ \\
+$\arsinh\frac xa$ & $\dfrac1{\sqrt{x^2+a^2}}$ & $\int\dfrac{\dd x}{\sqrt{x^2+a^2}}=\arsinh\dfrac xa$ \\
+$\arcosh\frac xa$ & $\dfrac1{\sqrt{x^2-a^2}}$ & $\int\dfrac{\dd x}{\sqrt{x^2-a^2}}=\arcosh\dfrac xa$ \\
+$\artanh\frac xa$ & $\dfrac a{a^2-x^2}$ & $\int\dfrac{\dd x}{a^2-x^2}=\dfrac1a\artanh\dfrac xa$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Series:} $\sinh x=\sum\frac{x^{2n+1}}{(2n+1)!}$, $\cosh x=\sum\frac{x^{2n}}{(2n)!}$, $\tanh x=x-\frac{x^3}3+\frac{2x^5}{15}-\cdots$, $\artanh x=x+\frac{x^3}3+\frac{x^5}5+\cdots$.
+
+\textbf{Arc length and revolution:} $s=\int\sqrt{1+y'^2}\,\dd x$; $V=\pi\int y^2\,\dd x$; $S=2\pi\int y\sqrt{1+y'^2}\,\dd x$.
+
+%=====================================================================
+\newpage
+\section*{Answers to Exercises}
+\addcontentsline{toc}{section}{Answers to Exercises}
+%=====================================================================
+
+\newenvironment{ans}[1]
+  {\subsection*{Chapter #1}\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=0.25em]}
+  {\end{enumerate}}
+
+\begin{ans}{1}
+\item $3x^2-y^2=12$, i.e.\ $\dfrac{x^2}4-\dfrac{y^2}{12}=1$.
+\item $4x^2+3y^2=48$, i.e.\ $\dfrac{x^2}{12}+\dfrac{y^2}{16}=1$, an ellipse with foci $(0,\pm2)$.
+\item (a) Ellipse $\dfrac{x^2}{25}+\dfrac{y^2}4=1$, $e=\dfrac{\sqrt{21}}5$; (b) parabola, $e=1$; (c) hyperbola $\dfrac{x^2}9-\dfrac{y^2}{16}=1$, $e=\dfrac53$.
+\end{ans}
+
+\begin{ans}{2}
+\item Focus $(3,0)$, directrix $x=-3$.
+\item $P=(8,8)$. Tangent $2y=x+8$; normal $2x+y=24$.
+\item See Theorem~\ref{thm:focalchord}.
+\item $Q=(9a,-6a)$.
+\item $y^2=2a(x-a)$.
+\item $k=2$.
+\item $A(1,-2)$, $B(9,6)$; $AB=8\sqrt2$.
+\item $t^2-4t+2=0$, so $t=2\pm\sqrt2$; gradients $\dfrac1t=1\mp\dfrac{\sqrt2}2$.
+\end{ans}
+
+\begin{ans}{3}
+\item $e=\dfrac45$; foci $(\pm4,0)$; directrices $x=\pm\dfrac{25}4$.
+\item Tangent $x+2\sqrt3\,y=8$; normal $2\sqrt3\,x-y=3\sqrt3$.
+\item $PS=a-ex$, $PS'=a+ex$, so the sum is $2a$ (proof in text).
+\item $4\int_0^ab\sqrt{1-x^2/a^2}\,\dd x$ with $x=a\sin u$ gives $4ab\int_0^{\pi/2}\cos^2u\,\dd u=\pi ab$.
+\item $y=x\pm\sqrt{13}$.
+\item $(0,1)$ and $\left(-\tfrac85,-\tfrac35\right)$.
+\item Area $=\dfrac{ab}{\sin2\theta}$, minimum $ab$ at $\theta=\dfrac\pi4$.
+\end{ans}
+
+\begin{ans}{4}
+\item $e=\dfrac53$; foci $(\pm5,0)$; directrices $x=\pm\dfrac95$; asymptotes $y=\pm\dfrac43x$.
+\item Tangent $\sqrt3x-y=\sqrt3$; normal $\sqrt3x+3y=13\sqrt3$.
+\item $PS'-PS=(ex+a)-(ex-a)=2a$ for the right branch; the left branch is symmetric.
+\item $y=x\pm\sqrt5$.
+\item See the worked example in Section~4.
+\item $\dfrac{x^2}{64}-\dfrac{y^2}{36}=1$, $e=\dfrac54$.
+\end{ans}
+
+\begin{ans}{5}
+\item Tangent $x+4y=16$; normal $4x-y=30$.
+\item Intercepts $2ct$ and $2c/t$ give area $2c^2$.
+\item Foci $(4,4)$ and $(-4,-4)$; directrices $x+y=\pm4$.
+\item Chord gradient $-\dfrac{1}{tt'}$ equals normal gradient $t^2$, so $t'=-\dfrac1{t^3}$.
+\item Intercepts $(2ct,0)$ and $(0,2c/t)$ have midpoint $(ct,c/t)$.
+\end{ans}
+
+\begin{ans}{6}
+\item $k=\pm\sqrt{17}$.
+\item $3x+4y=12$; points of contact $(0,3)$ and $(4,0)$.
+\item $3y=2(x-2)$, i.e.\ $2x-3y-4=0$.
+\item $y=-\dfrac29x$.
+\item Write the line as $y=-\tfrac lmx+\tfrac nm$ and apply $c^2=a^2m'^2+b^2$ with $m'=-l/m$, $c=n/m$: $\dfrac{n^2}{m^2}=\dfrac{a^2l^2}{m^2}+b^2$, so $n^2=a^2l^2+b^2m^2$.
+\item $(1,4)$ and $(4,1)$.
+\end{ans}
+
+\begin{ans}{7}
+\item $\dfrac{x^2}4+\dfrac{y^2}3=1$.
+\item $\dfrac{(x-2)^2}{4}+\dfrac{(y+1)^2}{9}=1$: ellipse, centre $(2,-1)$, vertical major axis of semi-length $3$, $e=\dfrac{\sqrt5}3$, foci $(2,-1\pm\sqrt5)$.
+\item $(y-2)^2=8(x-2)$: parabola, vertex $(2,2)$, focus $(4,2)$, directrix $x=0$.
+\item $(x-3)^2=4(y+1)$.
+\item $x^2-y^2=4$, a rectangular hyperbola.
+\end{ans}
+
+\begin{ans}{8}
+\item $\dfrac43$, $\dfrac53$, $\dfrac45$.
+\item $\cosh x=\tfrac12(e^x+e^{-x})\ge\sqrt{e^xe^{-x}}=1$ by AM--GM; and $|e^x-e^{-x}|<e^x+e^{-x}$ gives $|\tanh x|<1$.
+\item $\sech x$ is even with maximum $1$ at $x=0$, decreasing to $0$ as $|x|\to\infty$; range $(0,1]$.
+\end{ans}
+
+\begin{ans}{9}
+\item $\cosh x=\tfrac54$, $\tanh x=\tfrac35$, $x=\ln2$.
+\item See the proof in Chapter~9.
+\item See the worked example in Chapter~9.
+\item $1-\tanh^2x=\dfrac{\cosh^2x-\sinh^2x}{\cosh^2x}=\dfrac1{\cosh^2x}$.
+\item $x=\ln(2+\sqrt5)$ or $x=\ln\dfrac{\sqrt5-1}2$.
+\item $x=\ln\dfrac{7+\sqrt{70}}3\approx1.63$.
+\item $5u^2-10u+3=0$, so $x=\ln\left(1\pm\dfrac{\sqrt{10}}5\right)$.
+\item $\cosh x+\sinh x=e^x$, so the left side is $e^{nx}=\cosh nx+\sinh nx$.
+\end{ans}
+
+\begin{ans}{10}
+\item $\ln(2+\sqrt5)$, $\ln(2+\sqrt3)$, $\tfrac12\ln3$.
+\item See the proof in Chapter~10.
+\item $x=\artanh\tfrac35=\tfrac12\ln4=\ln2$.
+\item $\ln2$.
+\item Solving $u^2-2xu+1=0$ gives $u=x\pm\sqrt{x^2-1}$; since $\arcosh$ is defined with $y\ge0$, $u=e^y\ge1$, which rules out the smaller root $x-\sqrt{x^2-1}\le1$ (it equals the reciprocal of the larger root and so corresponds to $y\le0$).
+\end{ans}
+
+\begin{ans}{11}
+\item (a) $\cosh2x+2x\sinh2x$; (b) $\coth x$; (c) $\dfrac{2}{\sqrt{4x^2+1}}$; (d) $3\sech^23x$; (e) $\dfrac{2x}{1-x^4}$.
+\item $\dfrac{\dd}{\dd x}(\cosh x)^{-1}=-(\cosh x)^{-2}\sinh x=-\sech x\tanh x$.
+\item Minimum value $3$ at $x=\ln3$.
+\item Let $y=\arcosh x$ with $y>0$; then $\dfrac{\dd x}{\dd y}=\sinh y=\sqrt{x^2-1}$.
+\item $\sec x$.
+\item $y'=k\sinh kx$, $y''=k^2\cosh kx=k^2y$.
+\end{ans}
+
+\begin{ans}{12}
+\item (a) $\tfrac14\sinh2x-\tfrac x2+C$; (b) $\arsinh(x+3)+C$; (c) $\tfrac1{12}\ln\left|\dfrac{3+2x}{3-2x}\right|+C$.
+\item $2\sqrt2+2\ln(1+\sqrt2)$.
+\item $\ln(2+\sqrt3)$.
+\item $\sinh x+\tfrac13\sinh^3x+C$.
+\item $x\cosh x-\sinh x+C$.
+\item $\ln2$.
+\end{ans}
+
+\begin{ans}{13}
+\item $\cosh x=1+\dfrac{x^2}{2!}+\dfrac{x^4}{4!}+\dfrac{x^6}{6!}+\cdots$.
+\item $\dfrac{x^2}2-\dfrac{x^4}{12}+\cdots$.
+\item $\ln3\approx1.0958$.
+\item $\dfrac34$.
+\item $\pi\left(1+\tfrac12\sinh2\right)\approx8.84$.
+\item $\pi\left(\tfrac14\sinh2-\tfrac12\right)\approx1.28$.
+\item See the worked example in Chapter~13.
+\end{ans}
+
+\begin{ans}{14}
+\item $13\cosh x-12\sinh x=5\cosh(x-\ln5)$; solutions $x=0$ and $x=2\ln5$.
+\item $\ln3$.
+\item $2\cdot10\sinh1=20\sinh1\approx23.5$ (length units).
+\item $\dfrac{ax}{\cosh t}+\dfrac{by}{\sinh t}=a^2+b^2$. (The gradient is $\dfrac{b\cosh t}{a\sinh t}$, so the normal has gradient $-\dfrac{a\sinh t}{b\cosh t}$; rearranging $y-b\sinh t=-\dfrac{a\sinh t}{b\cosh t}(x-a\cosh t)$ and dividing by $\sinh t\cosh t$ gives the result.)
+\end{ans}
+
+\end{document}

@@ -1,0 +1,9 @@
+{
+  "name": "latex-live-editor",
+  "version-string": "1.0.0",
+  "description": "Native live-updating LaTeX editor with an embedded PDF preview",
+  "dependencies": [
+    "qtbase",
+    "poppler[qt]"
+  ]
+}
